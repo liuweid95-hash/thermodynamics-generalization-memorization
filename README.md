@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24710464.svg)](https://doi.org/10.5281/zenodo.24710464)
 
 **Author:** Weida Liu (`liuweid95@gmail.com`) — *Independent Researcher*  
-**Zenodo Concept DOI (always latest version):** [`10.5281/zenodo.24710464`](https://doi.org/10.5281/zenodo.24710464) (v3.0.0 Record: [`10.5281/zenodo.24710465`](https://doi.org/10.5281/zenodo.24710465))  
+**Zenodo Concept DOI (always latest version):** [`10.5281/zenodo.24710464`](https://doi.org/10.5281/zenodo.24710464)  
 **Manuscript:** [Complete PDF (Main + Supplemental Material, 18 pp.)](paper/Manuscript_v3_Complete_EN.pdf) · [Main Text (8 pp.)](paper/Manuscript_v3_Main_EN.pdf) · [Supplemental Material (10 pp.)](paper/Manuscript_v3_SM_EN.pdf)  
 **Target Venue:** *Physical Review E* (Regular Article) & arXiv (`cond-mat.stat-mech` / `cs.LG`)  
 **Date:** December 1, 2026
@@ -102,7 +102,7 @@ python lab/exp3c_v3_fixed.py
 
 ## Acknowledgments & AI-Assistance Disclosure
 
-The author conceived the research questions, physical framework, and study design and takes full responsibility for all scientific claims, mathematical derivations, numerical implementations, and conclusions reported in this work. Large language model assistants (Google Gemini and OpenAI GPT) were used as computational and editorial tools to assist with symbolic derivation checks, numerical scripting, independent code auditing, adversarial review of proofs, and English manuscript editing; every theoretical statement, counterexample, and numerical result was independently verified and reproduced via the archived verification suite.
+The author conceived the research questions, physical framework, and study design and takes full responsibility for all scientific claims, mathematical derivations, numerical implementations, and conclusions reported in this work. Large language model assistants—specifically **Google Antigravity (Gemini 4.0 Neon)** and **OpenAI GPT 6.2 Sol**—were used as computational and editorial tools to assist with symbolic derivation checks, numerical scripting, independent code auditing, adversarial review of proofs, and English manuscript editing; every theoretical statement, counterexample, and numerical result was independently verified and reproduced via the archived verification suite.
 
 ---
 
