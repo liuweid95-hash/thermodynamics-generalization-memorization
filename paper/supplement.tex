@@ -1,0 +1,489 @@
+\documentclass[aps,pre,onecolumn,superscriptaddress,amsmath,amssymb,11pt]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gen}{\mathrm{gen}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\mathrm{Tr}}
+
+\begin{document}
+
+\title{Supplemental Material for ``Finite-Time Nonequilibrium Thermodynamics of Generalization and Memorization''}
+
+\author{Weida Liu}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\maketitle
+
+\tableofcontents
+
+% ===========================================================================
+\section{Complete Proofs of Theorem 1 and the One-Step It\^o vs.\ Duncan Distinction}
+\label{sec:S1}
+% ===========================================================================
+
+Consider the three-level Markov chain $\Theta \to S \to W_t$ initialized with $W_0 \sim p_0 \perp (\Theta,S)$ evolving under common scalar overdamped Langevin dynamics
+\begin{equation}
+  \dd W_t = F_S(W_t, t)\,\dd t + \sqrt{2D(t)}\,\dd B_t, \qquad D(t) > 0.
+  \label{eq:S_iso_sde}
+\end{equation}
+
+\subsection{Regularity Assumptions, Initial-Endpoint Conditions, and Nested Velocity Identities}
+We impose the following technical hypotheses for all $t > 0$:
+\begin{enumerate}
+  \item[(A1)] \textit{Smooth positive densities}: $p_S(w,t) \equiv p_t(w|S) > 0$ belongs to $C^{2,1}(\R^d \times (0,\infty))$ and solves $\partial_t p_S = -\nabla\cdot(v_S p_S)$ with local mean velocity $v_S(w,t) = F_S(w,t) - D(t)\nabla\ln p_S(w,t)$.
+  \item[(A2)] \textit{Differentiation under mixtures}: $\nabla p_S$ and $\partial_t p_S$ are locally dominated by $P(S|\Theta)$-integrable functions so that $\nabla$ and $\partial_t$ commute with expectation over $S|\Theta$ and $\Theta$.
+  \item[(A3)] \textit{Vanishing weighted boundary fluxes}: For all $t > 0$, $\lim_{R\to\infty}\int_{\|w\|=R} \psi(w,t)\, (v_S p_S)\cdot \hat{n}\,\dd A = 0$ for $\psi \in \{1, \ln(p_\Theta/\bar{p}), \ln(p_S/p_\Theta), R_\Theta - \hat{R}_S\}$ (the last required for Theorem~3A).
+  \item[(A4)] \textit{Finite second moments and initial-endpoint integrability}: For all $t > 0$, $\E[\|F_S\|^2] < \infty$, $\E[\|v_S\|^2] < \infty$, and $\E[\|\nabla\ln p_S\|^2] < \infty$. When $p_0 = \delta_{w_0}$ is a point mass, all differential identities hold on $(0,\infty)$, and integral budgets on $[0,\tau]$ are obtained by taking $\epsilon \downarrow 0$ on $[\epsilon,\tau]$ under the additional endpoint conditions $\lim_{\epsilon\downarrow 0} I(W_\epsilon; S|\Theta) = 0$, $\lim_{\epsilon\downarrow 0}\gen(\epsilon) = 0$, and $L^1((0,\tau])$-integrability of $D(t)\dot{\Sigma}_{\mathrm{memo}}(t)$, $D(t)\dot{I}_{\mathrm{memo}}(t)$, and $\dot{W}_{\mathrm{bias}}(t)$ (note that $\Sigma_{\mathrm{tot}}$ itself can diverge near $t=0$ for $p_0=\delta_{w_0}$, whereas the relative memorization channel $\dot{\Sigma}_{\mathrm{memo}}$ cancels the singular diffusive spreading of $\nabla\ln p_0$).
+\end{enumerate}
+
+Defining $p_\Theta(w,t) = \E[p_S(w,t)|\Theta]$ and $\bar{p}(w,t) = \E[p_\Theta(w,t)]$, Bayes' rule gives $\dd P(S|W_t=w,\Theta) = [p_S(w,t)/p_\Theta(w,t)]\,\dd P(S|\Theta)$. By~(A2),
+\begin{equation}
+  \E\big[\nabla\ln p_S(W_t,t)\mid W_t=w,\Theta\big]
+  = \int \frac{\nabla p_S(w,t)}{p_S(w,t)}\frac{p_S(w,t)}{p_\Theta(w,t)}\,\dd P(S|\Theta)
+  = \nabla\ln p_\Theta(w,t).
+  \label{eq:S_score_tower}
+\end{equation}
+Averaging $\partial_t p_S = -\nabla\cdot(v_S p_S)$ over $S|\Theta$ and $\Theta$ gives the exact reduced continuity equations with $v_\Theta \equiv \E[v_S|W_t,\Theta] = F_\Theta - D\nabla\ln p_\Theta$ and $\bar{v} \equiv \E[v_\Theta|W_t] = \bar{F} - D\nabla\ln\bar{p}$, where $F_\Theta = \E[F_S|W_t,\Theta]$ and $\bar{F} = \E[F_\Theta|W_t]$.
+
+\subsection{Three-Way Orthogonal Projection and Arithmetic-Midpoint Chain Rule}
+Because $\sigma(W_t) \subset \sigma(W_t,\Theta) \subset \sigma(W_t,\Theta,S)$, writing $v_S = \bar{v} + (v_\Theta - \bar{v}) + (v_S - v_\Theta)$ makes all three cross inner products vanish pointwise by the tower property, proving Eq.~(3) of the main text:
+\begin{equation}
+  \dot{\Sigma}_{\mathrm{tot}} = \dot{\Sigma}_{\mathrm{base}} + \dot{\Sigma}_{\mathrm{gen}} + \dot{\Sigma}_{\mathrm{memo}},
+  \label{eq:S_pyth}
+\end{equation}
+where $\dot{\Sigma}_{\mathrm{base}} = D^{-1}\E[\|\bar{v}\|^2]$ is the marginalized (sample- and task-averaged) transport dissipation. The identical $L^2$ projection splits relative Fisher information $\mathcal{J}(W_t;S) = \mathcal{J}_{\mathrm{gen}} + \mathcal{J}_{\mathrm{memo}}$ (with $u_{\mathrm{gen}} \equiv \nabla\ln(p_\Theta/\bar{p})$ and $u_{\mathrm{memo}} \equiv \nabla\ln(p_S/p_\Theta)$) and the one-step force variance $(4D)^{-1}\E[\|F_S - \bar{F}\|^2] = \mathcal{I}_{\mathrm{It\hat{o}},\mathrm{gen}} + \mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}}$.
+
+For an infinitesimal step of duration $h > 0$, let $\Delta W = W_{t+h} - W_t$ and define the \textit{endpoint arithmetic midpoint} $W_m = \frac{1}{2}(W_t + W_{t+h})$ (distinct from Cho and Jeong's~\cite{cho2026exact} trajectory time midpoint $W_{t+h/2}$, yet yielding the identical leading prefactor $4$ under common additive diffusion). Set the standardized increment $X = \Delta W / \sqrt{2Dh}$ and let $\phi(X) = (2\pi)^{-d/2}e^{-\|X\|^2/2}$ be the standard Gaussian density. Expanding the joint density $p_C(W_m - \sqrt{Dh/2}\,X, t)\,p_{\mathrm{trans}}(W_m + \sqrt{Dh/2}\,X \mid W_m - \sqrt{Dh/2}\,X; C)$ around $W_m=m$ relative to $\phi(X)$ for $C \in \{S, \Theta\}$ gives the first-order conditional density ratio $p_h(X|W_m=m, C)/\phi(X) = 1 + \sqrt{\frac{h}{2D}}\,v_C(m,t)\cdot X + O(h)$ and marginal ratio $p_h(X|W_m=m)/\phi(X) = 1 + \sqrt{\frac{h}{2D}}\,\bar{v}(m,t)\cdot X + O(h)$, whence
+\begin{equation}
+  u_{h,C}(X,m) \equiv \frac{p_h(X \mid W_m=m, C)}{p_h(X \mid W_m=m)}
+  = 1 + \sqrt{\frac{h}{2D}}\,\big(v_C(m,t) - \bar{v}(m,t)\big)\cdot X + \tilde{r}_{h,C}(X,m).
+  \label{eq:S_mid_exp}
+\end{equation}
+(Note that working with the density ratio $u_{h,C}$ rather than a bare second-order log-likelihood expansion is essential: in $\ln u_{h,C}$, mixture marginalization introduces a centered quadratic term $-\frac{h}{4D}[X^\top \mathrm{Cov}(v_C|W_m)X - \Tr\,\mathrm{Cov}(v_C|W_m)]$ whose $L^1$ norm is $O(h)$ rather than $o(h)$, yet which does not contribute at order $h$ in the KL expectation.) Using the exact identity $\mathrm{KL}(p_h(\cdot|m,C)\|p_h(\cdot|m)) = \E_{p_h(\cdot|m)}[g(u_{h,C})]$ where $g(u) \equiv u\ln u - u + 1 = \frac{1}{2}(u-1)^2 + R_3(u)$ (since $\E_{p_h(\cdot|m)}[u_{h,C}-1] \equiv 0$ identically removes all $O(h)$ zero-mean terms automatically), under the short-time regularity conditions (i)~$\E[\tilde{r}_{h,C}^2] = o(h)$, (ii)~$\E[|R_3(u_{h,C})|] = o(h)$ (together with $p_h(X|W_m)\to\phi(X)$ in second moments), and (iii)~uniform integrability of $h^{-1}\mathrm{KL}(P_{X|W_m,C}\|P_{X|W_m})$ as $h\downarrow 0$, taking expectations yields
+\begin{align}
+  \lim_{h\downarrow 0}\frac{4}{h} I(\Delta W; S \mid W_m) &= \frac{1}{D}\E\big[\|v_S - \bar{v}\|^2\big], \nonumber \\
+  \lim_{h\downarrow 0}\frac{4}{h} I(\Delta W; \Theta \mid W_m) &= \frac{1}{D}\E\big[\|v_\Theta - \bar{v}\|^2\big] = \dot{\Sigma}_{\mathrm{gen}}.
+  \label{eq:S_mid_lim}
+\end{align}
+(Verified as an exact regression check in \texttt{lab/verify\_revision\_v3.py} for $d=1, D=1, F_s=s\in\{\pm 1\}, W_0\sim\mathcal{N}(0,1), t=1, W_m=0$, where $u_{h,S}-1 = s\tanh(a_h X/b_h)$ obeys $\E[\tilde{r}_{h,S}^2]/h = O(h^2)\to 0$ and $\frac{4}{h}I(\Delta W;S|W_m=0) \to 4/9 = D^{-1}\E[\|v_S-\bar{v}\|^2]$.) By the Shannon chain rule $I(\Delta W; \Theta, S \mid W_m) = I(\Delta W; \Theta \mid W_m) + I(\Delta W; S \mid W_m, \Theta)$ and Markovity $\Theta \to S \to (\Delta W, W_m)$, subtracting the two identities in Eq.~\eqref{eq:S_mid_lim} gives Eq.~(4) of the main text.
+
+\subsection{Channel Second Laws, Speed Limits, and One-Step It\^o vs.\ Duncan--Kadota--Zakai--Ziv Path Rate}
+Differentiating $I_{\mathrm{memo}}(t) = \E[\ln(p_S/p_\Theta)]$ using (A1)--(A3) and integrating by parts yields
+\begin{equation}
+  \dot{I}_{\mathrm{memo}} = \E\big[v_S\cdot u_{\mathrm{memo}}\big] = \E\big[(v_S - v_\Theta)\cdot u_{\mathrm{memo}}\big],
+  \label{eq:S_Imemo_dot}
+\end{equation}
+where the second equality uses $\E[u_{\mathrm{memo}}|W_t,\Theta] = 0$. Substituting $u_{\mathrm{memo}} = D^{-1}[(F_S - F_\Theta) - (v_S - v_\Theta)]$ gives $\dot{I}_{\mathrm{memo}} = \dot{Q}_{\mathrm{memo}} - \dot{\Sigma}_{\mathrm{memo}}$, while Cauchy--Schwarz yields $|\dot{I}_{\mathrm{memo}}|^2 \le \dot{\Sigma}_{\mathrm{memo}} D \mathcal{J}_{\mathrm{memo}}$. Setting $\Delta F_{\mathrm{memo}} = F_S - F_\Theta$ and completing the square in $\mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}} \equiv (4D)^{-1}\E[\|\Delta F_{\mathrm{memo}}\|^2]$ gives the exact local algebraic identity
+\begin{equation}
+  \mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}} - \dot{I}_{\mathrm{memo}}
+  = \frac{1}{4D}\E\big[\|\Delta F_{\mathrm{memo}} - 2D u_{\mathrm{memo}}\|^2\big]
+  = \frac{1}{4D}\E\big[\|\Delta v_{\mathrm{memo}}^{\mathrm{rev}}\|^2\big] \ge 0,
+  \label{eq:S_ito_id}
+\end{equation}
+with $v_S^{\mathrm{rev}} = F_S - 2D\nabla\ln p_S$. Repeating the identical algebra with $(p_\Theta, \bar{p}, v_\Theta, \bar{v})$ yields Eqs.~(5) and~(6) for $c = \mathrm{gen}$.
+
+\paragraph{Distinction from the adapted path-space mutual-information rate.}
+Assuming $D(t)\ge D_{\min} > 0$ on $[0,\tau]$, finite whitened drift energy $\int_0^\tau \E[\|F_S\|^2]/D(t)\,\dd t < \infty$, non-anticipativity, and Girsanov absolute continuity of the sample-conditioned path law relative to the Markov mimicking reference law matching the current marginal densities $p_\Theta(\cdot,t)$ with drift $F_\Theta(w,t)$~\cite{gyongy1986mimicking,brunick2013mimicking}, $\mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}} = (4D)^{-1}\E[\|F_S - \E[F_S|W_t,\Theta]\|^2]$ equals the expected Girsanov KL divergence rate between those two path laws (and, under corresponding short-time integrability, the one-step start-point conditional mutual-information rate $\lim_{h\downarrow 0} h^{-1}I(W_{t+h};S|W_t,\Theta)$). By contrast, because a state-dependent drift $F_S(W_t,t)$ is adapted to the observed trajectory (feedback channel), the \textit{true path-space} mutual-information rate conditioned on the full trajectory history $\sigma(W_{[0,t]},\Theta)$ is given by Duncan's theorem and its feedback generalization by Kadota, Zakai, and Ziv~\cite{duncan1970calculation,kadota1971mutual}:
+\begin{equation}
+  \frac{\dd}{\dd t} I(W_{[0,t]}; S \mid \Theta) = \frac{1}{4D}\E\Big[\big\|F_S(W_t,t) - \E[F_S(W_t,t)\mid W_{[0,t]},\Theta]\big\|^2\Big].
+  \label{eq:S_duncan}
+\end{equation}
+Because $S$ is quenched disorder, marginalizing $S$ produces a non-Markovian trajectory process, so $\frac{\dd}{\dd t}I(W_{[0,t]};S|\Theta)$ does \textit{not} generally dominate $\dot{I}_{\mathrm{memo}}(t) = \frac{\dd}{\dd t}I(W_t;S|\Theta)$. Explicit counterexample: in the bath-matched $1\mathrm{D}$ OU process ($V_S \equiv D/\kappa$, $\bar{Z}|\Theta \sim \mathcal{N}(\Theta,\alpha)$, $\beta \equiv \kappa\alpha/D > 0$), the pathwise sufficient statistic for $\bar{Z}$ from $W_{[0,t]}$ is $T_t = W_t - W_0 + \kappa\int_0^t W_u\,\dd u \sim \mathcal{N}(\kappa t \bar{Z}, 2Dt)$, yielding $\mathrm{Var}(\bar{Z}|W_{[0,t]},\Theta) = \alpha / (1 + \frac{1}{2}\beta\kappa t)$ and $\frac{\dd}{\dd t}I(W_{[0,t]};S|\Theta) = \frac{\beta\kappa}{4(1 + \frac{1}{2}\beta\kappa t)}$. Meanwhile, $I(W_t;S|\Theta) = \frac{1}{2}\ln[1 + \beta(1 - e^{-\kappa t})^2]$ has derivative $\dot{I}_{\mathrm{memo}}(t) = \frac{\beta\kappa e^{-\kappa t}(1 - e^{-\kappa t})}{1 + \beta(1 - e^{-\kappa t})^2}$. At $t^* = \ln(2)/\kappa$ (where $e^{-\kappa t^*} = 1/2$ and $\Delta v_{\mathrm{memo}}^{\mathrm{rev}} = 0$ identically),
+\begin{equation}
+  \left.\frac{\dd}{\dd t}I(W_{[0,t]}; S \mid \Theta)\right|_{t^*} = \frac{\beta\kappa}{4\big(1 + \frac{1}{2}\beta\ln 2\big)}
+  < \frac{\beta\kappa}{4\big(1 + \frac{1}{4}\beta\big)} = \dot{I}_{\mathrm{memo}}(t^*) = \mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}}(t^*)
+\end{equation}
+(for $\kappa=1,\beta=4$: $0.419060 < 0.500000 = 0.500000$). Furthermore, as $t\to\infty$, the path-space rate decays as $O(1/t)\to 0$ whereas $\mathcal{I}_{\mathrm{It\hat{o}},\mathrm{memo}} \to \frac{\beta\kappa}{4(1+\beta)} > 0$. Thus Eq.~\eqref{eq:S_ito_id} is strictly a local start-point / reverse-time identity, not a path-space inequality.
+
+% ===========================================================================
+\section{Complete Proofs of Theorem 2A and Theorem 2B (Matrix Invariance and Breach)}
+\label{sec:S2}
+% ===========================================================================
+
+\subsection{Theorem 2A: Pointwise and Global Posterior-SDPI Bounds}
+Fix $(w,t)$ with $\bar{p}(w,t) > 0$. By $\Theta \to S \to W_t$, the conditional posterior kernel satisfies $P(\Theta\in\cdot|S=s, W_t=w) \equiv P(\Theta\in\cdot|S=s) \equiv K(s,\cdot)$. Let $g(S) \equiv v_S(w,t) - \bar{v}(w,t) \in \R^d$, so $\E[g(S)|W_t=w]=0$ and $\E[g(S)|W_t=w,\Theta] = v_\Theta(w,t) - \bar{v}(w,t)$. By the variational definition of R\'enyi's maximal correlation $\rho_m(S;\Theta|W_t=w)$~\cite{renyi1959measures}, for each coordinate $i=1,\dots,d$,
+\begin{equation}
+  \E\big[(\E[g_i(S)|W_t=w,\Theta])^2 \mid W_t=w\big] \le \rho_m^2(S;\Theta\mid W_t=w)\,\E\big[g_i(S)^2\mid W_t=w\big].
+\end{equation}
+Summing over $i$ and dividing by $D$ yields the zero-denominator-safe product inequality
+\begin{equation}
+  \dot{\sigma}_{\mathrm{gen}}(w,t) \le \rho_m^2(S;\Theta\mid W_t=w)\big[\dot{\sigma}_{\mathrm{gen}}(w,t) + \dot{\sigma}_{\mathrm{memo}}(w,t)\big]
+  \le c\big[\dot{\sigma}_{\mathrm{gen}}(w,t) + \dot{\sigma}_{\mathrm{memo}}(w,t)\big],
+  \label{eq:S_pw_prod}
+\end{equation}
+where $c \equiv \eta_{\chi^2}^\star(K) = \sup_{Q_S}\rho_m^2(S;\Theta)$~\cite{polyanskiy2017strong}. Integrating Eq.~\eqref{eq:S_pw_prod} against $\bar{p}(w,t)\,\dd w$ and over $t\in[0,\tau]$ yields $(1-c)\Sigma_{\mathrm{gen}}(\tau) \le c\,\Sigma_{\mathrm{memo}}(\tau)$ (valid even for $c=0$) and $\eta_{\mathrm{gen}}(t) \le c$ whenever $\dot{\Sigma}_{\mathrm{gen}}(t)+\dot{\Sigma}_{\mathrm{memo}}(t) > 0$, proving Eq.~(10) of the main text.
+
+\subsection{Strict Contraction Domain (Doeblin Overlap), Counterexamples, and Binary Closed Form}
+\paragraph{Counterexamples where $\eta_{\chi^2}^\star = 1$.}
+Neither finite discrete $\Theta$ nor compact parameter support suffices for $\eta_{\chi^2}^\star(P_{\Theta|S}) < 1$:
+(a)~For $\Theta \in \{-1,+1\}$ with \textit{uniform prior} $P(\Theta=\pm 1)=1/2$ and $S|\Theta \sim \mathcal{N}(\Theta, 1)$, $P(\Theta=+1|S=s) = (1 + e^{-2s})^{-1} \to 1$ as $s\to+\infty$ and $\to 0$ as $s\to-\infty$; placing $Q_S = \frac{1}{2}\delta_{+M} + \frac{1}{2}\delta_{-M}$ gives $\rho_m^2 \to 1$ as $M\to\infty$, so $\eta_{\chi^2}^\star = 1$.
+(b)~For finite discrete $(S,\Theta)$, if two rows $K_{s_1,\cdot}, K_{s_2,\cdot}$ have disjoint supports, placing $Q_S = \frac{1}{2}\delta_{s_1}+\frac{1}{2}\delta_{s_2}$ yields $\eta_{\chi^2}^\star = 1$.
+(c)~For unbounded Gaussian $\Theta \sim \mathcal{N}(0,\tau_0^2)$, $S|\Theta \sim \mathcal{N}(\Theta,\alpha)$, the same two-point construction at $\pm M$ gives $\eta_{\chi^2}^\star = 1$ (while for any fixed $w$ in the solvable Gaussian OU process below, the Gaussian conditional law $Q_{S|w}$ satisfies $\rho_m^2(S;\Theta|W_t=w) < 1$ strictly).
+
+\paragraph{Sufficient quantitative condition (Doeblin posterior overlap).}
+Suppose there exist $\delta \in (0,1]$ and a probability measure $\nu$ on $\Theta$ such that $K(s,\cdot) \ge \delta\,\nu(\cdot)$ for all $s$. Then for any two input distributions $P_1, P_2$ on $S$, the total-variation contraction coefficient satisfies $\eta_{\mathrm{TV}}(K) \le 1 - \delta$. Since $\eta_{\chi^2}^\star(K) \le \eta_{\mathrm{TV}}(K)$ for every Markov kernel~\cite{polyanskiy2017strong}, it follows immediately that $\eta_{\chi^2}^\star(K) \le 1 - \delta < 1$.
+
+\paragraph{Uniform-prior binary label channel.}
+For $\Theta \in \{-1,+1\}$ with \textit{uniform prior} $P(\Theta=\pm 1)=1/2$ and $n$ i.i.d.\ labels flipped with probability $\varepsilon \in (0,1/2)$, the sufficient statistic $k\in\{0,\dots,n\}$ gives $q_k = P(\Theta=+1|k) = [1 + (\frac{\varepsilon}{1-\varepsilon})^{2k-n}]^{-1} \in [\frac{1-\delta}{2}, \frac{1+\delta}{2}]$ with $\delta = \tanh[\frac{n}{2}\ln\frac{1-\varepsilon}{\varepsilon}]$. Maximizing $\rho_m^2(S;\Theta) = \mathrm{Var}_Q(q_S)/[\bar{q}(1-\bar{q})]$ over $Q$ yields $\eta_{\chi^2}^\star = \delta^2 = \tanh^2[\frac{n}{2}\ln\frac{1-\varepsilon}{\varepsilon}] < 1$ (attained on $\{k=0, k=n\}$ at $\bar{q}=1/2$).
+
+\subsection{Exact 1D Scalar 3-Level Gaussian OU Solution and Verification}
+For $\Theta\sim\mathcal{N}(0,\tau_0^2)$, $\bar{Z}|\Theta\sim\mathcal{N}(\Theta,\alpha)$ ($\alpha=\sigma^2/n$), $W_0\sim\mathcal{N}(0,v_0)$, $\dd W_t = -\kappa(W_t-\bar{Z})\,\dd t + \sqrt{2D}\,\dd B_t$: $W_t|\bar{Z} \sim \mathcal{N}(a_t\bar{Z}, V_S)$, $W_t|\Theta \sim \mathcal{N}(a_t\Theta, V_\Theta)$, $W_t \sim \mathcal{N}(0, V_{\mathrm{marg}})$ with $a_t=1-e^{-\kappa t}$, $V_S = v_0 e^{-2\kappa t} + \frac{D}{\kappa}(1-e^{-2\kappa t})$, $V_\Theta = V_S + a_t^2\alpha$, $V_{\mathrm{marg}} = V_\Theta + a_t^2\tau_0^2$. Computing Gaussian conditional variances gives Eq.~(11) of the main text whenever the denominator is positive: $\eta_{\mathrm{gen}}(t) = \rho_m^2(\bar{Z};\Theta|W_t) = \eta_0 / [\eta_0 + (1-\eta_0)e^{2I(W_t;S)}]$, where $I(W_t;S) = \frac{1}{2}\ln(V_{\mathrm{marg}}/V_S)$ (approaching a strictly positive $t\to\infty$ limit at fixed $D>0$, while at exact stationarity both dissipation rates vanish). Table~\ref{tab:S_ou} summarizes our $12{,}000$-step verification for this $1\mathrm{D}$ scalar Gaussian OU special case across four regimes (\texttt{lab/verify\_3level\_ou.py}).
+
+\begin{table}[h]
+\centering
+\caption{Machine-precision verification of Theorems~1--3 in the $1\mathrm{D}$ scalar 3-level Gaussian OU model across 4 regimes ($12{,}000$ time steps).}
+\label{tab:S_ou}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Identity / Inequality ($1\mathrm{D}$ Scalar Gaussian OU) & Max Residual / Violation \\
+\midrule
+Theorem~1: Pythagorean $\dot{\Sigma}_{\mathrm{tot}} - (\dot{\Sigma}_{\mathrm{base}} + \dot{\Sigma}_{\mathrm{gen}} + \dot{\Sigma}_{\mathrm{memo}})$ & $2.84 \times 10^{-14}$ \\
+Theorem~1: Channel 2nd laws $|\dot{I}_c - (\dot{Q}_c - \dot{\Sigma}_c)|$ ($c \in \{\mathrm{gen},\mathrm{memo}\}$) & $\le 1.42 \times 10^{-14}$ \\
+Theorem~1: Local It\^o square identity $|\mathcal{I}_{\mathrm{It\hat{o}},c} - \dot{I}_c - (4D)^{-1}\E[\|\Delta v_c^{\mathrm{rev}}\|^2]|$ & $\le 1.78 \times 10^{-14}$ \\
+Theorem~2A: Pointwise saturation $|\eta_{\mathrm{gen}}(t) - \rho_m^2(S;\Theta|W_t)|$ & $1.11 \times 10^{-16}$ \\
+Theorem~3A: Gen-gap identity $|\dot{\gen} - (D\dot{\Sigma}_{\mathrm{memo}} + D\dot{I}_{\mathrm{memo}} + \dot{W}_{\mathrm{bias}})|$ & $7.11 \times 10^{-15}$ \\
+Speed-limit \& SDPI violations across $12{,}000$ steps & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem 2B: Data-Dependent Diffusion, Simultaneous Congruence, Binary Immunity, and Dynamical Breach}
+Let $\mathbf{D}_S(w,t) \succ 0$ a.s.\ be SPD with $\E[\|\mathbf{D}_S\|]<\infty$, finite $\mathbf{D}_S^{-1}$-energy $\dot{\Sigma}_{\mathrm{tot}} = \E[v_S^\top \mathbf{D}_S^{-1} v_S] < \infty$, It\^o local velocity $v_S = F_S - \nabla\cdot\mathbf{D}_S - \mathbf{D}_S\nabla\ln p_S$, $\mathbf{D}_\Theta = \E[\mathbf{D}_S|W_t,\Theta]$, $\bar{\mathbf{D}} = \E[\mathbf{D}_S|W_t]$, $\mathcal{A}_S = \mathbf{D}_S^{-1}v_S$, $\mathcal{A}_\Theta = \mathbf{D}_\Theta^{-1}v_\Theta$, and $\bar{\mathcal{A}} = \bar{\mathbf{D}}^{-1}\bar{v}$. Note that under sample-dependent $\mathbf{D}_S$, the standardized short-time increment $\Delta W/\sqrt{h}$ and pathwise quadratic variation $\langle W\rangle_t = 2\int_0^t \mathbf{D}_S\,\dd u$ can disclose information about $S$ (identifying $S$ whenever sample tensors are distinguishable from quadratic variation over the observation window, as in our constant-matrix example where $\langle W\rangle_t = 2t\mathbf{D}_s$), so midpoint and drift-based path identities require common diffusion; singular/rank-deficient $\mathbf{D}_S$ lies outside this SPD domain.
+
+\paragraph{Affinity orthogonality and noise-covariance channel.}
+Because $\E[\mathbf{D}_S(\mathcal{A}_S-\mathcal{A}_\Theta)|W_t,\Theta] = v_\Theta - \mathbf{D}_\Theta\mathcal{A}_\Theta = 0$ and $\E[\mathbf{D}_\Theta(\mathcal{A}_\Theta-\bar{\mathcal{A}})|W_t] = \bar{v} - \bar{\mathbf{D}}\bar{\mathcal{A}} = 0$, expanding $\mathcal{A}_S = \bar{\mathcal{A}} + \Delta\mathcal{A}_{\mathrm{gen}} + \Delta\mathcal{A}_{\mathrm{memo}}$ inside $\dot{\Sigma}_{\mathrm{tot}} = \E[\mathcal{A}_S^\top\mathbf{D}_S\mathcal{A}_S]$ eliminates all cross terms identically, proving Eq.~(12) of the main text. Rewriting $\dot{I}_{\mathrm{memo}} = \E[(v_S-v_\Theta)^\top u_{\mathrm{memo}}]$ using $v_S - \mathbf{D}_S\mathbf{D}_\Theta^{-1}v_\Theta = \mathbf{D}_S\Delta\mathcal{A}_{\mathrm{memo}}$ yields $\dot{I}_{\mathrm{memo}} = \E[\Delta\mathcal{A}_{\mathrm{memo}}^\top \mathbf{D}_S u_{\mathrm{memo}}] + \E[v_\Theta^\top \mathbf{D}_\Theta^{-1}(\mathbf{D}_S - \mathbf{D}_\Theta)u_{\mathrm{memo}}]$.
+
+\paragraph{Simultaneous-congruence invariance.}
+Suppose at fixed $(w,t)$ there exists an invertible matrix $\mathbf{C}$ such that $\mathbf{C}^\top \mathbf{D}_s \mathbf{C} = \mathrm{diag}(d_{s,1},\dots,d_{s,d})$ ($d_{s,i}>0$) for $P(S|W_t=w)$-a.e.\ $s$. Setting $\tilde{\mathcal{A}}_s = \mathbf{C}^{-1}\mathcal{A}_s$ decouples the quadratic forms across coordinates $i=1,\dots,d$: $\dot{\sigma}_{\mathrm{gen}} = \sum_{i=1}^d \bar{d}_i \tilde{\E}_i[(\tilde{\E}_i[\tilde{\mathcal{A}}_{S,i}-\bar{\tilde{\mathcal{A}}}_i|\Theta])^2]$ and $\dot{\sigma}_{\mathrm{gen}}+\dot{\sigma}_{\mathrm{memo}} = \sum_{i=1}^d \bar{d}_i \tilde{\E}_i[(\tilde{\mathcal{A}}_{S,i}-\bar{\tilde{\mathcal{A}}}_i)^2]$, where each coordinate's tilted distribution $\tilde{P}_i(\theta,s) = (d_{s,i}/\bar{d}_i)P(\theta,s|w)$ depends only on $s$ and therefore leaves the posterior kernel $P(\theta|s,w)$ strictly invariant. Applying $\rho_m^2(\tilde{P}_i) \le \eta_{\chi^2}^\star(P_{\Theta|S})$ coordinatewise in product form and summing proves $\dot{\sigma}_{\mathrm{gen}}(w,t) \le \eta_{\chi^2}^\star(P_{\Theta|S})[\dot{\sigma}_{\mathrm{gen}}(w,t)+\dot{\sigma}_{\mathrm{memo}}(w,t)]$.
+
+\paragraph{Proof of binary task immunity ($|\Theta|=2$) with all boundary cases.}
+Let $\Theta \in \{0,1\}$, let $S$ be arbitrary (finite or infinite, with a fixed regular conditional posterior version $k_s \equiv K(s,\{1\}) = P(\Theta=1|S=s)$), let $d\ge 1$ be arbitrary, and let $\mathbf{D}_S \succ 0$ a.s.\ satisfy $\E[\|\mathbf{D}_S\|] < \infty$ and $\dot{\Sigma}_{\mathrm{tot}} < \infty$. Fix $P_{W_t}$-a.e.\ $w$ (for which $\E[\|\mathbf{D}_S\| | W_t=w] < \infty$ and $\dot{\sigma}_{\mathrm{gen}}+\dot{\sigma}_{\mathrm{memo}} < \infty$), and define the $P_{S|W_t=w}$-essential infimum and supremum $k_{\min} \equiv \mathrm{ess\,inf}_{P_{S|W_t=w}} k_S$ and $k_{\max} \equiv \mathrm{ess\,sup}_{P_{S|W_t=w}} k_S$.
+\begin{enumerate}
+  \item[(1)] \textit{Upper bound via the extreme two-row channel}: Keep the global SDPI definition $\eta_{\chi^2}^\star(K) = \sup_{Q_S}\rho_m^2(S;\Theta)$ over \textit{all} input laws $Q_S$ on $S$, and let $K^{\mathrm{ext}}$ be the two-row channel with rows $(1-k_{\min}, k_{\min})$ and $(1-k_{\max}, k_{\max})$. For any $\epsilon > 0$, by definition of $P_{S|W_t=w}$-essential infimum and supremum, the sets $A_\epsilon = \{s : k_s \le k_{\min}+\epsilon\}$ and $B_\epsilon = \{s : k_s \ge k_{\max}-\epsilon\}$ have strictly positive $P_{S|W_t=w}$-measure. Taking valid two-region mixtures $Q_\epsilon = (1-p)\,\mu_{A_\epsilon} + p\,\mu_{B_\epsilon}$ (where $\mu_{A_\epsilon}, \mu_{B_\epsilon}$ are normalized restrictions of $P_{S|W_t=w}$ to $A_\epsilon, B_\epsilon$) and sending $\epsilon \downarrow 0$ approaches every two-point mixture on $\{k_{\min}, k_{\max}\}$ from below, proving $\eta_{\chi^2}^\star(K^{\mathrm{ext}}) \le \eta_{\chi^2}^\star(K)$ (note that equality can fail if a version of $K$ contains a $P_S$-null outlier atom; the inequality suffices and eliminates any measure-zero version ambiguity).
+  \item[(2)] \textit{Degenerate branches}: If $k_{\min} = k_{\max}$ (including constant-output cases $m = \E[k_S|W_t=w] \in \{0,1\}$), then $k_S$ is $P_{S|W_t=w}$-a.s.\ constant, so $\Theta \perp S | W_t=w$, giving $v_\Theta = \bar{v}$ and $\dot{\sigma}_{\mathrm{gen}} = 0$ trivially. Otherwise ($k_{\max} > k_{\min}$), write $k_s = (1-\alpha_s)k_{\min} + \alpha_s k_{\max}$ for $P_{S|W_t=w}$-a.e.\ $s$ with $\alpha_s = (k_s - k_{\min})/(k_{\max} - k_{\min}) \in [0,1]$, defining an auxiliary binary variable $U \in \{0,1\}$ with $P(U=1|S=s, W_t=w)=\alpha_s$ such that $S \to U \to \Theta$ is Markov conditionally on $W_t=w$ with identical $(S,\Theta)$ joint law and $P(\Theta|U) = K^{\mathrm{ext}}$. If $P(U=u|W_t=w) = 0$ for either $u\in\{0,1\}$, drop that zero-mass branch; $U$ is then constant a.s.\ given $W_t=w$, so $\Theta \perp S | W_t=w$ and $\dot{\sigma}_{\mathrm{gen}} = 0$ trivially.
+  \item[(3)] \textit{Strict positive definiteness without uniform eigenvalue floor}: On each positive-mass branch $P(U=u|W_t=w) > 0$, $\mathbf{D}_{U=u} \equiv \E[\mathbf{D}_S | U=u, W_t=w]$ is well-defined by integrability of $\mathbf{D}_S$, and because $\mathbf{D}_S \succ 0$ a.s., for every nonzero $x\in\R^d$ we have $x^\top \mathbf{D}_{U=u} x = \E[x^\top \mathbf{D}_S x | U=u, W_t=w] > 0$. Thus both $\mathbf{D}_{U=0}$ and $\mathbf{D}_{U=1}$ are strictly SPD without requiring any uniform lower bound on $\lambda_{\min}(\mathbf{D}_S)$.
+  \item[(4)] \textit{Projection and two-matrix congruence}: Setting $b_S \equiv v_S - \mathbf{D}_S\bar{\mathcal{A}}$, $b_U \equiv \E[b_S|U,W_t=w]$, and $\mathcal{A}_U \equiv \mathbf{D}_U^{-1}\E[v_S|U,W_t=w]$ (so $b_U = \mathbf{D}_U(\mathcal{A}_U - \bar{\mathcal{A}})$), affinity orthogonality (equivalently matrix-fractional convexity of $(b,D)\mapsto b^\top D^{-1} b$) gives
+  \begin{equation}
+    \dot{\sigma}_{\mathrm{gen}} + \dot{\sigma}_{\mathrm{memo}}
+    = \E\big[b_S^\top \mathbf{D}_S^{-1} b_S \mid W_t=w\big]
+    \ge \E\big[b_U^\top \mathbf{D}_U^{-1} b_U \mid W_t=w\big]
+    = \E\big[(\mathcal{A}_U-\bar{\mathcal{A}})^\top\mathbf{D}_U(\mathcal{A}_U-\bar{\mathcal{A}}) \mid W_t=w\big],
+  \end{equation}
+  while $S \to U \to \Theta$ ensures $v_\Theta = \E[\E[v_S|U]|\Theta]$ and $\mathbf{D}_\Theta = \E[\mathbf{D}_U|\Theta]$, leaving $\dot{\sigma}_{\mathrm{gen}}$ strictly invariant. Because $U$ takes only two values, the two SPD matrices $\mathbf{D}_{U=0}, \mathbf{D}_{U=1}$ are simultaneously congruently diagonalizable ($\mathbf{C} = \mathbf{D}_{U=0}^{-1/2}\mathbf{Q}$ where $\mathbf{Q}$ diagonalizes $\mathbf{D}_{U=0}^{-1/2}\mathbf{D}_{U=1}\mathbf{D}_{U=0}^{-1/2}$). Applying simultaneous-congruence invariance to $U \to \Theta$ and step~(1) proves the zero-denominator-safe inequality $\dot{\sigma}_{\mathrm{gen}}(w,t) \le \eta_{\chi^2}^\star(K^{\mathrm{ext}})[\dot{\sigma}_{\mathrm{gen}}(w,t)+\dot{\sigma}_{\mathrm{memo}}(w,t)] \le \eta_{\chi^2}^\star(K)[\dot{\sigma}_{\mathrm{gen}}(w,t)+\dot{\sigma}_{\mathrm{memo}}(w,t)]$ for $P_{W_t}$-a.e.\ $w$.
+\end{enumerate}
+As an illustrative numerical check for one fixed binary channel ($\eta_{\chi^2}^\star = 0.4900$), $300$ random trials with $|\Theta|=2, |S|=4, d=3$ and noncommuting SPD $\mathbf{D}_s$ yielded $\max\eta_{\mathrm{gen}} = 0.479766 \le 0.490000$ ($0$ violations).
+
+\paragraph{Explicit rational $3$-class counterexample and $2\mathrm{D}$ dynamical SDE breach.}
+For the $3$-class channel
+\begin{equation}
+  K = \begin{pmatrix} 0.75 & 0.20 & 0.05 \\ 0.10 & 0.60 & 0.30 \\ 0.25 & 0.15 & 0.60 \end{pmatrix},
+\end{equation}
+Ordentlich and Polyanskiy's two-input reduction~\cite{ordentlich2021strong} maximizes $p(1-p)\sum_\theta (K_{i\theta}-K_{j\theta})^2/[pK_{i\theta}+(1-p)K_{j\theta}]$ over pairs $(i,j)$ and $p\in(0,1)$, yielding $\eta_{\chi^2}^\star(K) = 0.444234294156578$ (attained on rows $0,1$ at $p = 0.41722576$). Taking $q=(0.3, 0.4, 0.3)$,
+\begin{equation}
+  \mathbf{D}_0 = \begin{pmatrix} 1.027 & 0 \\ 0 & 0.027 \end{pmatrix}, \quad
+  \mathbf{D}_1 = \begin{pmatrix} 0.527 & -0.5 \\ -0.5 & 0.527 \end{pmatrix}, \quad
+  \mathbf{D}_2 = \begin{pmatrix} 0.127 & 0.3 \\ 0.3 & 0.927 \end{pmatrix},
+\end{equation}
+(each having spectrum $\{1.027, 0.027\}$ and condition number $\approx 38.04$) and zero-sum fluxes $R_s = q_s v_s$ with $R_0 = (358, -4)^\top$, $R_1 = (-265, 259)^\top$, $R_2 = (-93, -255)^\top$ ($\sum_s R_s = 0 \implies \bar{v}=0$), setting $\mathbf{L}_\theta = \sum_s q_s K_{s\theta}\mathbf{D}_s$ and $U_\theta = \sum_s K_{s\theta} R_s$ yields
+\begin{equation}
+  \eta_{\mathrm{gen}} = \frac{\sum_\theta U_\theta^\top \mathbf{L}_\theta^{-1} U_\theta}{\sum_s q_s^{-1} R_s^\top \mathbf{D}_s^{-1} R_s} = 0.45337175734369 > 0.44423429415658 = \eta_{\chi^2}^\star(K).
+\end{equation}
+To construct a \textit{global finite-time dynamical breach}, initialize $W_0 \sim \mathcal{N}(0, \sigma_0^2 I_2)$ independently of $(\Theta,S)$ ($\sigma_0=1$) and evolve
+\begin{equation}
+  \dd W_t = \big(\mu_s - \sigma_0^{-2}\mathbf{D}_s W_t\big)\,\dd t + \sqrt{2\mathbf{D}_s}\,\dd B_t, \qquad \mu_s = \frac{R_s}{300\,q_s}.
+\end{equation}
+Because the Lyapunov equation $\dot{\Sigma}_s = -A_s\Sigma_s - \Sigma_s A_s^\top + 2\mathbf{D}_s$ ($A_s \equiv \sigma_0^{-2}\mathbf{D}_s$) has exact stationary solution $\Sigma_s(t) \equiv \sigma_0^2 I_2$ for all $t\ge 0$, the exact conditional law is $p_s(w,t) = \mathcal{N}(m_s(t), \sigma_0^2 I_2)$ with $m_s(t) = \sigma_0^2\mathbf{D}_s^{-1}(I_2 - e^{-t\mathbf{D}_s/\sigma_0^2})\mu_s$, and the exact local velocity $v_s(w,t) = \mu_s - \sigma_0^{-2}\mathbf{D}_s w + \sigma_0^{-2}\mathbf{D}_s(w - m_s(t)) = e^{-t\mathbf{D}_s/\sigma_0^2}\mu_s$ is spatially uniform. At $t=0^+$, $p_s(w,0)$ is identical across $s$, reproducing $\eta_{\mathrm{gen}}(0^+) = 0.45337175734369 > \eta_{\chi^2}^\star(K)$; continuity in $t$ therefore analytically proves the existence of positive-duration instantaneous and cumulative breaches (taking the right-limit at $T=0^+$ where both integrals vanish). Evaluating the $w$-integral via Gauss--Hermite quadrature (\texttt{lab/verify\_revision\_v3.py}) shows orders $21, 41, 61$ agree to all $12$ decimal places ($\eta_{\mathrm{gen}}(0.070) = 0.445129892113$), supporting an instantaneous crossing at $t_{\mathrm{inst}} \approx 0.07406398$. Adaptive time integration (\texttt{scipy.integrate.quad}) supports cumulative breaches $\eta_{\mathrm{cum}}(0.10) = 0.448246841341$ and $\eta_{\mathrm{cum}}(0.14) = 0.444451161816$, crossing $\eta_{\chi^2}^\star$ at $T_{\mathrm{cum}} \approx 0.14217346$. For comparison, the selected all-major-axis-aligned commuting baseline ($s_{\mathrm{rot}}=0$, optimized at $t=0$ for that alignment) attains a sampled maximum of $0.339254$ on $t\in[0,0.35]$; alternate commuting alignments sharing the same spectra---for instance $\mathbf{D}_0=\mathbf{D}_1=\mathrm{diag}(1.027,0.027), \mathbf{D}_2=\mathrm{diag}(0.027,1.027)$---can achieve up to $0.440450$ at $t=0$, while every commuting family obeys $\eta_{\mathrm{gen}} \le \eta_{\chi^2}^\star(K) = 0.444234$ by Theorem~2B(i) (Fig.~1 of main text).
+
+% ===========================================================================
+\section{Complete Proofs of Theorem 3A and Theorem 3B}
+\label{sec:S3}
+% ===========================================================================
+
+Under common scalar diffusion $D(t)>0$, $F_S = -\nabla\hat{R}_S + G_S$ (allowing an extra non-gradient force $G_S$), possibly time-dependent risks $\hat{R}_S(w,t), R_\Theta(w,t)$, and vanishing $(R_\Theta-\hat{R}_S)$-weighted boundary fluxes (A3), differentiating $\gen(t) = \E[R_\Theta(W_t,t) - \hat{R}_S(W_t,t)]$ and integrating by parts gives
+\begin{align}
+  \frac{\dd}{\dd t}\gen(t)
+  &= \E\big[\partial_t(R_\Theta - \hat{R}_S)\big] + \E\big[\nabla(R_\Theta - \hat{R}_S)\cdot v_S\big] \nonumber \\
+  &= \E\big[(F_S - F_\Theta^{\mathrm{pop}})\cdot v_S\big] - \E\big[G_S\cdot v_S\big] + \E\big[\partial_t(R_\Theta - \hat{R}_S)\big].
+\end{align}
+Setting $G_S = 0$ and $\partial_t(R_\Theta - \hat{R}_S) = 0$, decomposing $(F_S - F_\Theta^{\mathrm{pop}})\cdot v_S = (F_S - F_\Theta)\cdot(v_S - v_\Theta) + (F_\Theta - F_\Theta^{\mathrm{pop}})\cdot v_\Theta$ via $\sigma(W_t,\Theta)$-orthogonality, and substituting $D(t)\dot{Q}_{\mathrm{memo}} = D(t)\dot{\Sigma}_{\mathrm{memo}} + D(t)\dot{I}_{\mathrm{memo}}$ proves Eq.~(13) of the main text. Integrating across a time-varying schedule $D(t)$ yields $\int_0^\tau D(t)\dot{I}_{\mathrm{memo}}\,\dd t = [D(t)I_{\mathrm{memo}}(t)]_0^\tau - \int_0^\tau I_{\mathrm{memo}}(t)\,\dd D(t)$, simplifying to $D\Delta I_{\mathrm{memo}}$ only over constant-$D$ intervals. When diffusion is anisotropic/data-dependent ($\mathbf{D}_S \neq D I_d$), singular, discrete-step ($\eta > 0$), or underdamped (momentum/Adam in phase space $(W_t, M_t)$ with time-reversal-odd $M_t$), scalar $D$ cannot be factored out of $\dot{Q}_{\mathrm{memo}}$ and Eq.~(13) breaks down.
+
+For Theorem~3B, let $\mathbf{D}(w,t) = D(t)\mathbf{M}(w,t)$ ($\mathbf{M}\succ 0$ independent of $S$) with It\^o drift $F_S = -\mathbf{M}\nabla\hat{R}_S + D\nabla\cdot\mathbf{M}$. The divergence term cancels in the Fokker--Planck current $j_S = F_S p_S - \nabla\cdot(D\mathbf{M}p_S)$, leaving $v_S = -\mathbf{M}(\nabla\hat{R}_S + D\nabla\ln p_S)$. Conditional on $(W_t=w)$, the common metric $\mathbf{M}(w,t)$ yields the pointwise orthogonal projection of $\mathbf{M}^{-1/2}v_S$ (preserving Eq.~(3) and, via HGR on $\mathbf{M}^{-1/2}\Delta v$, Theorem~2A). Letting $\bar{g}_\Theta = \E[\nabla\hat{R}_S|W_t,\Theta]$, we have $\mathbf{M}^{-1}\Delta v_{\mathrm{memo}} = -(\nabla\hat{R}_S - \bar{g}_\Theta) - D u_{\mathrm{memo}}$; pairing with $\Delta v_{\mathrm{memo}}$ and taking total expectations yields
+\begin{align}
+  \dot{I}_{\mathrm{memo}} &= \E[\Delta v_{\mathrm{memo}}^\top u_{\mathrm{memo}}]
+  = \frac{1}{D}\E\big[(\bar{g}_\Theta - \nabla\hat{R}_S)^\top \Delta v_{\mathrm{memo}}\big] - \frac{1}{D}\E\big[\Delta v_{\mathrm{memo}}^\top \mathbf{M}^{-1}\Delta v_{\mathrm{memo}}\big],
+\end{align}
+with Cauchy--Schwarz in the dual Riemannian metrics giving $|\dot{I}_c|^2 \le \dot{\Sigma}_c^{\mathbf{M}^{-1}}\,D\,\mathcal{J}_c^{\mathbf{M}}$ where $\dot{\Sigma}_c^{\mathbf{M}^{-1}} = D^{-1}\E[\Delta v_c^\top\mathbf{M}^{-1}\Delta v_c]$ and $\mathcal{J}_c^{\mathbf{M}} = \E[u_c^\top\mathbf{M}u_c]$. Likewise, $\dot{\gen} = \E[(\nabla R_\Theta - \nabla\hat{R}_S)^\top v_S] = D\dot{\Sigma}_{\mathrm{memo}}^{\mathbf{M}^{-1}} + D\dot{I}_{\mathrm{memo}} + \E[(\nabla R_\Theta - \bar{g}_\Theta)^\top v_\Theta]$, establishing exact preservation of Eqs.~(3), (5), Theorem~2A, and Theorem~3A without assuming global coordinate whitening. (By contrast, Eqs.~(4) and~(6) of Theorem~1 are \textit{not} claimed here under spatially varying $\mathbf{M}(w,t)$, as extending them requires multiplicative-noise short-time asymptotics and $(D\mathbf{M})^{-1}$-weighted drift norms.)
+
+% ===========================================================================
+\section{Complete Proofs of Theorem 4A and Theorem 4B (Four-Level MP Analysis)}
+\label{sec:S4}
+% ===========================================================================
+
+Consider $Y = X\Theta + \xi$ ($X_{ij}\sim\mathcal{N}(0,1)$, $\Theta\sim\mathcal{N}(0,\frac{\tau_0^2}{d}I_d)$, $\xi\sim\mathcal{N}(0,\sigma^2 I_n)$), $\hat{R}_S(w)=\frac{1}{2n}\|Xw-Y\|^2+\frac{\lambda}{2}\|w\|^2$, and scaled temperature $D = \tilde{D}/n$ ($\beta = \sigma^2/\tilde{D}$).
+
+\subsection{Four-Level Filtration: Label-Noise Channel vs.\ Extensive Covariate Channel}
+Conditioning on the design matrix $X$ refines the filtration to $\sigma(W_t)\subset\sigma(W_t,\Theta)\subset\sigma(W_t,\Theta,X)\subset\sigma(W_t,\Theta,X,Y)$, decomposing $I(W_t;S|\Theta) = I(W_t;X|\Theta) + I(W_t;Y|X,\Theta)$ and $\dot{\Sigma}_{\mathrm{memo}} = \dot{\Sigma}_{X|\Theta} + \dot{\Sigma}_{Y|X,\Theta}$.
+
+\paragraph{Conditioned-design label-noise channel.}
+Rotating into the eigenbasis of $\hat{H} = \frac{1}{n}X^\top X = U\mathrm{diag}(s_1,\dots,s_d)U^\top$ decouples the Langevin SDE into $d$ independent $1\mathrm{D}$ OU modes with stiffness $\kappa_j = s_j + \lambda$ and label-noise target variance $\alpha_j = (\sigma^2/n)s_j/\kappa_j^2$. At finite $\lambda > 0$ and $T\to\infty$, $\beta_j = \kappa_j\alpha_j/D = \beta s_j/(s_j+\lambda)$, giving (by dominated convergence on the bounded logarithmic spectral function, including at $\gamma=1$)
+\begin{equation}
+  \frac{1}{n}I(W_\infty; Y \mid X, \Theta) = \frac{1}{2n}\E_X\!\left[\sum_{j: s_j > 0}\ln\!\left(1 + \beta\frac{s_j}{s_j+\lambda}\right)\right]
+  \xrightarrow{n,d\to\infty} \frac{1}{2}\int_{s_-}^{s_+} \ln\!\left(1 + \beta\frac{s}{s+\lambda}\right)\rho_{\mathrm{act}}(s;\gamma)\,\dd s
+\end{equation}
+($3.42400$ at $\gamma=1,\beta=10^3,\lambda=10^{-3}$, smooth in $\gamma$). Taking $\lambda\downarrow 0$ yields Eq.~(17) of the main text ($3.45438$ at $\gamma=1,\beta=10^3$), which has a slope jump at $\gamma=1$.
+
+\paragraph{Exact extensive covariate channel for $0 < \gamma < 1$.}
+Taking first the finite-$n$ ridgeless steady state ($\lambda = 0$, $n > d$, fixed $\tilde{D}>0$), $\hat{H} = \frac{1}{n}X^\top X$ is invertible a.s., and $\Delta \equiv W_\infty - \Theta$ satisfies $\Delta | (X, \Theta) \sim \mathcal{N}\big(0, \frac{\sigma^2+\tilde{D}}{n}\hat{H}^{-1}\big)$ (independent of $\Theta$). Its conditional differential entropy is
+\begin{equation}
+  h(W_\infty \mid X, \Theta) = \frac{d}{2}\ln\!\left(\frac{2\pi e(\sigma^2+\tilde{D})}{n}\right) - \frac{1}{2}\E\big[\ln\det\hat{H}\big].
+\end{equation}
+Marginalizing over $X^\top X \sim \mathrm{Wishart}_d(n, I_d)$ yields an exact isotropic multivariate-$t$ distribution for $\Delta|\Theta$ with $\nu = n - d + 1$ degrees of freedom and scale matrix $\frac{\sigma^2+\tilde{D}}{\nu}I_d$, whose exact differential entropy is
+\begin{equation}
+  h(W_\infty \mid \Theta) = \frac{d}{2}\ln\!\big(\pi(\sigma^2+\tilde{D})\big) + \ln\frac{\Gamma(\nu/2)}{\Gamma((\nu+d)/2)} + \frac{\nu+d}{2}\Big[\psi\!\Big(\frac{\nu+d}{2}\Big) - \psi\!\Big(\frac{\nu}{2}\Big)\Big],
+\end{equation}
+where $\psi$ is the digamma function. Subtracting $h(W_\infty|X,\Theta)$ and taking the proportional limit $n,d\to\infty$ at fixed $\gamma\in(0,1)$ using Stirling's expansion and the exact Wishart log-determinant $\frac{1}{n}\E[\ln\det\hat{H}] = \frac{1}{n}\sum_{i=0}^{d-1}\psi(\frac{n-i}{2}) + \gamma\ln\frac{2}{n} \to -\gamma - (1-\gamma)\ln(1-\gamma)$ gives Eq.~(18) of the main text:
+\begin{equation}
+  \lim_{n,d\to\infty}\frac{1}{n}I(W_\infty; X \mid \Theta) = \frac{1}{2}\big[-\ln(1-\gamma) - \gamma\big] > 0.
+\end{equation}
+Numerical evaluation of the exact finite-$n$ multivariate-$t$ minus Wishart entropy confirms convergence to $0.01884104$ ($\gamma=0.25$), $0.09657359$ ($\gamma=0.50$: $0.097433 \to 0.096747 \to 0.096608$ for $n=200,1000,5000$), and $0.31814718$ ($\gamma=0.75$). (Note that Eq.~(18) is stated specifically in this finite-$n$ ridgeless steady state followed by $n,d\to\infty$; under the reversed order $\lambda>0$ first, the first derivative $\partial_\lambda h(W_\infty|\Theta)/n$ at $\lambda=0$ is generally nonzero of order $O(1)$ rather than $O(\lambda)$, so matching the reversed limit requires controlling $O(\lambda)$ entropy transport and Wishart lower-tail moments separately.)
+
+\subsection{Exact Label-Channel Dissipation and Macroscopic $\tilde{D}\downarrow 0$, $\lambda\downarrow 0$ Bound}
+On each active mode $j$ with $r_j = \kappa_j v_0 / D$, substituting $y = e^{-\kappa_j t} \in (0,1]$ and $B = 1 + (r_j - 1)y^2$ gives
+\begin{equation}
+  \Sigma_{Y|X,\Theta,j}(\infty) = G(\beta_j, r_j) \equiv \int_0^1 \frac{\beta_j\,y\,[1 + (r_j - 1)y]^2}{B\,[B + \beta_j(1-y)^2]}\,\dd y,
+  \label{eq:S_G_int}
+\end{equation}
+with closed forms $G(\beta,0) = \frac{\beta+1}{2(\beta-1)}\ln\frac{\beta+1}{2} - \frac{1}{2}\ln 2$ (removable singularity $G(1,0) = \frac{1-\ln 2}{2}$), and $G(\beta,1) = \sqrt{\beta}\arctan\sqrt{\beta} - \frac{1}{2}\ln(1+\beta)$ ($X$-dependent bath-matched initialization $v_0 = D/\kappa_j$).
+
+For $X$-independent macroscopic Gaussian initialization $v_0 = \tilde{v}_0/d$ ($\tilde{v}_0 > 0$ fixed), note that the small-temperature parameter is the rescaled temperature $\tilde{D}$ (merely sending $n\to\infty$ with $D=\tilde{D}/n$ at fixed $\tilde{D}>0$ keeps $\beta_j, r_j = O(1)$). Fixing $\lambda > 0$, we have $\beta_j/r_j = \frac{\gamma\sigma^2 s_j}{(s_j+\lambda)^2\tilde{v}_0} \equiv \rho_\lambda(s_j)$ and $D\beta_j = \frac{\sigma^2 s_j}{n(s_j+\lambda)}$, so sending $n,d\to\infty$ and $\tilde{D}\downarrow 0$ at fixed $\lambda > 0$ yields
+\begin{equation}
+  \lim_{\tilde{D}\downarrow 0}\lim_{n,d\to\infty} D\Sigma_{Y|X,\Theta}(\infty)
+  = \sigma^2 \int_{s_-}^{s_+} \frac{s}{s+\lambda}\,f\big(\rho_\lambda(s)\big)\,\rho_{\mathrm{act}}(s;\gamma)\,\dd s,
+  \qquad f(\rho) = \int_0^1 \frac{y}{y^2 + \rho(1-y)^2}\,\dd y = \frac{\pi\sqrt{\rho} - \ln\rho}{2(1+\rho)}.
+  \label{eq:S_frho}
+\end{equation}
+Fixing $\gamma\neq 1$ (so $s_- = (1-\sqrt{\gamma})^2 > 0$ provides a uniform lower spectral bound) and then taking $\lambda\downarrow 0$ yields Eq.~(19) of the main text with $\rho(s) = \gamma\sigma^2/(s\tilde{v}_0)$. Because $f'(\rho) = -\int_0^1 \frac{y(1-y)^2}{[y^2+\rho(1-y)^2]^2}\,\dd y < 0$, $f(\rho)$ is \textit{strictly decreasing} on $(0,\infty)$: $f(1)=\pi/4 \approx 0.7854$, $f(0.25) = 1.1828 > \pi/4$, and $f(\rho) \sim \frac{1}{2}\ln(1/\rho) \to +\infty$ as $\rho\downarrow 0$. Because $s\le s_+=(1+\sqrt{\gamma})^2$ implies $\rho(s)\ge \rho_{\min}(\gamma) = \frac{\gamma\sigma^2}{(1+\sqrt{\gamma})^2\tilde{v}_0} > 0$, Eq.~(19) obeys the finite bound
+\begin{equation}
+  \lim_{\lambda\downarrow 0}\lim_{\tilde{D}\downarrow 0}\lim_{n,d\to\infty} D\Sigma_{Y|X,\Theta}(\infty) \le \sigma^2\min(\gamma,1)\,f\big(\rho_{\min}(\gamma)\big) < \infty.
+\end{equation}
+Crucially, $\tilde{v}_0 \le \gamma\sigma^2/(1+\sqrt{\gamma})^2 \iff \rho_{\min}(\gamma) \ge 1$ is necessary and sufficient for the \textit{upper bound} $\sigma^2\min(\gamma,1)f(\rho_{\min}(\gamma))$ to lie below $\frac{\pi}{4}\sigma^2\min(\gamma,1)$, and is therefore \textit{sufficient---not necessary---}for the integral Eq.~(19) itself to satisfy $\le \frac{\pi}{4}\sigma^2\min(\gamma,1)$ (\texttt{lab/verify\_revision\_v3.py}):
+(i)~at $\gamma=1/4, \sigma^2=1$ (threshold $1/9 \approx 0.111111$, $\pi/16 \approx 0.196350$), $\tilde{v}_0 = 1/8 = 0.125 > 1/9$ ($\rho_{\min}=0.8889<1$) gives exact integral $0.1509668 < \pi/16$, crossing $\pi/16$ only at the unique $\gamma$-dependent root $\tilde{v}_0^\star(0.25) = 0.2778040$;
+(ii)~at $\tilde{v}_0 = 2.0$, the integral equals $0.3441004 > \pi/16$ (bounded above by $0.4299693$), refuting any universal $\pi/4$ bound and diverging as $\frac{1}{2}\sigma^2\min(\gamma,1)\ln\tilde{v}_0$ when $\tilde{v}_0\to\infty$.
+
+\subsection{Regime A vs.\ Regime B Two-Sided Proof and Theorem 4B (Hessian-Aligned Diffusion)}
+Under isotropic SGLD with $\lambda>0$ and $T\to\infty$, the $(d-n)_+$ null-space modes have stationary variance $D/\lambda$, contributing half-squared excess population risk $\Delta R_{\mathrm{null}} = (\gamma-1)_+\tilde{D}/(2\lambda)$. In \textit{Regime~A} (fixed $\tilde{D}>0$, $\gamma>1$), $\lambda\downarrow 0$ causes $\Delta R_{\mathrm{null}} \to +\infty$ (and at $\lambda=0, D>0$ no steady state exists on the null space). Recovering the ridgeless minimum-norm generalization gap~\cite{hastie2022surprises} requires \textit{Regime~B}: fix $\gamma\neq 1$, take $T\to\infty$ at $\lambda>0$, then $\tilde{D}/\lambda\to 0$, and finally $\lambda\downarrow 0$:
+\begin{equation}
+  \gen_{\mathrm{ridgeless}}(\gamma) =
+  \begin{cases}
+    \dfrac{\sigma^2}{2}\,\dfrac{\gamma(2-\gamma)}{1-\gamma}, & 0 < \gamma < 1, \\[9pt]
+    \dfrac{\tau_0^2}{2}\!\left(1 - \dfrac{1}{\gamma}\right) + \dfrac{\sigma^2}{2}\,\dfrac{\gamma}{\gamma-1}, & \gamma > 1,
+  \end{cases}
+  \qquad \gen_{\mathrm{ridgeless}}(\gamma) \sim \frac{\sigma^2}{2|1-\gamma|} \; (\gamma\to 1^\pm).
+  \label{eq:S_ridgeless}
+\end{equation}
+
+\paragraph{Two-sided Regime B proof for macroscopic Gaussian initialization ($v_0 = \tilde{v}_0/d > 0$).}
+Fix common independent Gaussian initialization $W_0 \sim \mathcal{N}(0, v_0 I_d)$ with $v_0 = \tilde{v}_0/d > 0$. We bound both $D\Sigma_{X|\Theta}(\infty)$ and $D I(W_\infty; S|\Theta)$ simultaneously on \textit{both} sides of $\gamma = 1$:
+\begin{enumerate}
+  \item[(a)] \textit{Uniform $O(1)$ total-dissipation bound}: Conditional on $S=(X,Y)$, each decoupled $1\mathrm{D}$ OU mode $j$ has stiffness $\kappa_j = s_j + \lambda$ and stationary mean $\mu_{S,j}$ ($W_\infty|S \sim \mathcal{N}(\mu_S, D(\hat{H}+\lambda I)^{-1})$). Summing exact $1\mathrm{D}$ OU heat plus Gaussian entropy change yields
+  \begin{equation}
+    D\Sigma_{\mathrm{tot}}(\infty) = \frac{1}{2}\E\sum_{j=1}^d \left[\kappa_j(v_0 + \mu_{S,j}^2) - D + D\ln\frac{D}{\kappa_j v_0}\right].
+    \label{eq:S_tot_ou_exact}
+  \end{equation}
+  Using $\mu_S = (\hat{H}+\lambda I)^{-1}(\hat{H}\Theta + \frac{1}{n}X^\top\xi)$, conditioning on $X$ gives $\E[\sum_j \kappa_j \mu_{S,j}^2 | X] = \frac{\tau_0^2}{d}\sum_j \frac{s_j^2}{s_j+\lambda} + \frac{\sigma^2}{n}\sum_{s_j>0}\frac{s_j}{s_j+\lambda} \le \frac{\tau_0^2}{d}\Tr\hat{H} + \sigma^2\frac{\mathrm{rank}(\hat{H})}{n}$, whose expectation is $\le \tau_0^2 + \sigma^2\min(\gamma,1)$, while $\E[\sum_j \kappa_j v_0] = \tilde{v}_0(1+\lambda)$. Because $\kappa_j \ge \lambda$, $dD = \gamma\tilde{D}$, and $D/(\kappa_j v_0) \le (\gamma\tilde{D})/(\lambda\tilde{v}_0) \to 0$ in Regime~B, the logarithmic term becomes nonpositive (and its positive part vanishes). By orthogonal projection $0 \le D\Sigma_{X|\Theta} \le D\Sigma_{\mathrm{tot}}$, we obtain the uniform two-sided bound (verified numerically across $\gamma\in\{0.5,0.9,1.1,2.0\}$ in \texttt{lab/verify\_revision\_v3.py}):
+  \begin{equation}
+    0 \le D\Sigma_{X|\Theta}(\infty) \le D\Sigma_{\mathrm{tot}}(\infty) \le \frac{1}{2}\big[\tilde{v}_0(1+\lambda) + \tau_0^2 + \sigma^2\min(\gamma,1)\big] + o(1) = O(1),
+  \end{equation}
+  uniformly across $\gamma = 1$. (Note carefully that $D\ln[D/(\kappa_j v_0)]$ relies on $v_0 > 0$; point-mass initialization $v_0=0$ has divergent initial total EP, so this proof does not extrapolate to $v_0=0$.)
+  \item[(b)] \textit{Two-sided vanishing of $D I(W_\infty; S|\Theta)$}: For any fixed $b>0$, compare $P_{W_\infty|S} = \mathcal{N}(\mu_S, D(\hat{H}+\lambda I)^{-1})$ against the fixed isotropic Gaussian $Q = \mathcal{N}(0, (b/d)I_d)$:
+  \begin{equation}
+    I(W_\infty; S \mid \Theta) \le \E\big[\mathrm{KL}(P_{W_\infty|S} \| Q)\big]
+    = \frac{1}{2}\left[\frac{d}{b}\E\|W_\infty\|^2 - d + \E\ln\det(\hat{H}+\lambda I) + d\ln\frac{b}{dD}\right].
+  \end{equation}
+  At fixed $\gamma\neq 1$, active-spectrum inverse moments are finite and the null-space thermal variance $(\gamma-1)_+\tilde{D}/\lambda \to 0$, so $\E\|W_\infty\|^2 = O_\gamma(1)$. By Jensen's inequality on $\ln\det$, $\frac{1}{d}\E[\ln\det(\hat{H}+\lambda I)] \le \ln(1+\lambda)$. Multiplying by $D = \tilde{D}/n$ yields $D I(W_\infty; S|\Theta) \le O_\gamma(\tilde{D}) + O(\tilde{D}|\ln\tilde{D}|) \to 0$ on \textit{both} sides $\gamma < 1$ and $\gamma > 1$.
+\end{enumerate}
+Combining (a), (b), and Theorem~4A(iii) with Theorem~3A proves that in Regime~B under macroscopic Gaussian initialization $v_0 = \tilde{v}_0/d > 0$, $W_{\mathrm{bias}}(\gamma)$ \textit{itself} carries the leading $\frac{\sigma^2}{2|1-\gamma|}$ pole on both sides of $\gamma=1$. Conversely, at finite $(\tilde{D},\lambda)$ under zero initialization (dashed curve in Fig.~2(b) of the main text), the plotted residual represents the coarse finite-$(\tilde{D},\lambda)$ sum $W_{\mathrm{bias}} + D(\Sigma+I)_{X|\Theta}$.
+
+\paragraph{Theorem 4B (Hessian-aligned diffusion $\mathbf{D} = D_0\hat{H}$, $D_0 = \tilde{D}_0/n$, fixed $X$).}
+On null-space modes ($s_j=0$, initialized at zero or equilibrated at $\lambda>0$), $D_j = 0$, eliminating $\Delta R_{\mathrm{null}}$ and preserving benign overfitting (at $\gamma=2.78, \tilde{D}_0=0.005, \lambda=0.002$, isotropic half-squared excess risk $2.683$ drops to $0.463$, difference $2.220$ vs theoretical null-space increment $2.225$). On active modes ($s_j>0$), $\beta_j = \sigma^2/[\tilde{D}_0(s_j+\lambda)]$. For \textit{any} fixed positive active-mode ratio $r_j = \kappa_j v_{0,j}/D_j = r > 0$ (not only bath-matched $r=1$), substituting $z = (1-y)\sqrt{\beta/r}$ in Eq.~\eqref{eq:S_G_int} captures the $y = 1 - O(\beta^{-1/2})$ boundary layer and gives
+\begin{equation}
+  G(\beta, r) \sim \sqrt{\beta r}\int_0^\infty \frac{\dd z}{1 + z^2} = \frac{\pi}{2}\sqrt{\beta r} \qquad (\beta\to\infty)
+\end{equation}
+(numerically verified in \texttt{lab/verify\_revision\_v3.py}: at $\beta=10^6$, $G(\beta,r)/(\frac{\pi}{2}\sqrt{\beta r}) = 0.997, 0.995, 0.992$ for $r=0.25, 1, 4$). Taking $\lambda/s_-\to 0$ therefore produces a logarithmic cusp for every fixed $r > 0$:
+\begin{equation}
+  \frac{1}{n}\Sigma_{Y|X,\Theta}^{\mathrm{Hess}}(\gamma) \sim \frac{\pi}{2}\sqrt{\frac{r\sigma^2}{\tilde{D}_0}}\int_{s_-}^{4} \frac{\sqrt{4(s-s_-)}}{2\pi s^{3/2}}\,\dd s \sim \sqrt{\frac{r\sigma^2}{\tilde{D}_0}}\ln\frac{1}{|1-\gamma|} \qquad (\gamma\to 1^\pm),
+\end{equation}
+truncated by finite $\lambda > 0$. By contrast, under the zero-initialization benchmark ($r_j=0$), $G(\beta_j,0) = O(\ln\beta_j) = O(\ln(1/s_j))$ is integrable against $\rho_{\mathrm{act}}(s;1) = \sqrt{(4-s)/s}/(2\pi)$, remaining finite at $\gamma=1$.
+
+% ===========================================================================
+\section{Numerical Methods, Convergence Tables, and Diagnostics}
+\label{sec:S5}
+% ===========================================================================
+
+\subsection{Experiment 1: 1D Double-Well Thermal Annealing (Mechanism 1)}
+Solving the numerical $1\mathrm{D}$ Chang--Cooper Crank--Nicolson PDE ($N=601$ on $[-4.5,4.5]$, $\Delta t=0.002$) for $n=5$ binary labels ($\varepsilon=0.25$, uniform prior, $\eta_{\chi^2}^\star=0.983674$) with $\hat{R}_k(w)=\frac{k}{n}\ln(1+e^{-2w})+\frac{n-k}{n}\ln(1+e^{2w})+\frac{0.6}{4}w^4-\frac{1.5}{2}w^2$ (Phase~A: $t\in[0,2], D=0.25$; Phase~B: $t\in[2,4], D=0.90$, Fig.~\ref{fig:S1}) yields Pythagorean residual $8.88\times 10^{-16}$, channel 2nd-law residuals $5.57\times 10^{-4}$ and $8.06\times 10^{-4}$, zero SDPI violations, and Theorem~3A Phase~B budget $D\Delta I_{\mathrm{memo},B}=-0.0963$, $D\Sigma_{\mathrm{memo},B}=+0.0347$ ($\Sigma_{\mathrm{memo},B}=+0.0386>0$), $W_{\mathrm{bias},B}=+0.0280$, summing to $-0.0336$ vs $\Delta\gen_B=-0.0337$.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/figS1_exp1_annealing.pdf}
+  \caption{Experiment~1 (numerical $1\mathrm{D}$ double-well Fokker--Planck PDE, $n=5,\varepsilon=0.25$). (a)~Elevating $D: 0.25\to 0.90$ at $t=2$ erases $I_{\mathrm{memo}}$ (Mechanism~1). (b)~Erasure incurs strictly positive $\dot{\Sigma}_{\mathrm{memo}}$ while $\eta_{\mathrm{gen}}(t) < \eta_{\chi^2}^\star=0.9837$.}
+  \label{fig:S1}
+\end{figure}
+
+\subsection{Experiment 3A: Minimal 2D Saddle Toy PDE --- Fixed-Domain, $\Delta t$, and Domain-Enlargement Studies}
+Protocol: uniform prior $P(\Theta=\pm 1)=1/2$; $S=(y_S,\xi_S)\in\{-1,+1\}^2$ with $P(y_S=\Theta|\Theta)=1-\varepsilon$ ($\varepsilon=0.15$) and independent uniform $\xi_S\in\{-1,+1\}$; $W_0\sim\mathcal{N}(0, 0.08^2 I_2)$; zero-flux outer boundary walls enforced by the discrete operator; symmetric directional composition of backward-Euler Chang--Cooper sweeps ($O(h^2+\Delta t)$) with discrete operator derivatives $\dot{p}_S = (L_{S,1}+L_{S,2})p_S$. Table~\ref{tab:S_conv_sp} reports very small final-time ($t=18$) outer-boundary density indicators ($\le 3.5\times 10^{-13}$, using $|R_\Theta-\hat{R}_S|p_S$ rather than $G_S$, eliminating symbol overlap with non-gradient forces; zero outer-wall numerical flux is enforced separately by the discrete operator), continuous-identity residuals evaluated on the numerical fields showing approximately second-order reduction over the tested grids (reporting early $\dot{I}_{\mathrm{memo}}$ orders $1.62/1.87$ alongside $\approx 2.0$ for $\dot{I}_{\mathrm{gen}}$ and full-window-normalized $\dot{\gen}$), and the fixed-window $[0.88, 18.00]$ Stage-2 integral budget across all three grids (\texttt{lab/verify\_revision\_v3.py}). Note that normalizing $\dot{\gen}$ locally by $\max_{t\ge 0.80}|\dot{\gen}|$ yields $1.27\times 10^{-1} \to 2.74\times 10^{-2} \to 6.79\times 10^{-3}$ (approximately second-order over the tested grids), while the fixed-window $[0.88, 18.00]$ Stage-2 integral discrepancy shrinks from $12.15\% \to 3.23\% \to 1.09\%$ with empirical refinement orders $1.91$ and $1.57$ (combining spatial operator, time stepping, and diagnostic quadrature; on $257\times 337$, $D\Sigma_{\mathrm{memo},2}=+0.0060867$, $D\Delta I_{\mathrm{memo},2}=+0.0033483$, $W_{\mathrm{bias},2}=-0.1674144$, sum $-0.1579794$ vs $\Delta\gen_2 = -0.1562818$). Pointwise SDPI diagnostics are evaluated on filtered support $\bar{p}>10^{-5}$ and $\dot{\sigma}_{\mathrm{gen}}+\dot{\sigma}_{\mathrm{memo}}>10^{-6}$. Table~\ref{tab:S_conv_dt} confirms $O(\Delta t)$ temporal convergence down to $\Delta t = 0.00125$ (adjacent $\gen(18)$ differences halve cleanly) and $7$-digit domain-enlargement invariance for the tested grid ($129\times 169$ vs $161\times 201$, $\Delta t=0.0025$), sampling times, and reported observables.
+
+\renewcommand{\thetable}{S2A}
+\renewcommand{\theHtable}{S2A}
+\begin{table}[h]
+\centering
+\caption{Fixed-domain ($[-1.6,1.6]\times[-2.2,2.2]$, fixed $\Delta t = 0.0025$) spatial convergence of continuous-identity residuals, final-time ($t=18$) outer-boundary density indicators, and fixed-window $[0.88, 18.00]$ Stage-2 integral discrepancy for Experiment~3A.}
+\label{tab:S_conv_sp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Grid ($h_1$) & $\max_{\partial\Omega} p_S$ & $\max_{\partial\Omega} |R_\Theta{-}\hat{R}_S|p_S$ & $\max_{\partial\Omega} |\ln\frac{p_S}{p_\Theta}|p_S$ & $\dot{I}_{\mathrm{gen}}$ ($t\ge .04$) & $\dot{I}_{\mathrm{memo}}$ ($t\ge .04$) & $\dot{\gen}$ ($t\ge .20$) & $\dot{\gen}$ ($t\ge .80$) & Stage-2 err $[.88,18]$ \\
+\midrule
+$65\times 85$ ($0.0500$) & $2.40\times 10^{-14}$ & $3.30\times 10^{-13}$ & $6.22\times 10^{-14}$ & $7.23\times 10^{-2}$ & $2.36\times 10^{-1}$ & $3.61\times 10^{-2}$ & $4.93\times 10^{-4}$ & $12.15\%$ \\
+$129\times 169$ ($0.0250$) & $2.48\times 10^{-14}$ & $3.45\times 10^{-13}$ & $6.42\times 10^{-14}$ & $1.80\times 10^{-2}$ & $7.65\times 10^{-2}$ & $8.67\times 10^{-3}$ & $9.65\times 10^{-5}$ & $3.23\%$ \\
+$257\times 337$ ($0.0125$) & $2.54\times 10^{-14}$ & $3.51\times 10^{-13}$ & $6.58\times 10^{-14}$ & $4.47\times 10^{-3}$ & $2.09\times 10^{-2}$ & $2.12\times 10^{-3}$ & $2.37\times 10^{-5}$ & $1.09\%$ \\
+\midrule
+Empirical order $p$ & --- & --- & --- & $2.01 / 2.00$ & $1.62 / 1.87$ & $2.06 / 2.03$ & $2.35 / 2.03$ & $1.91 / 1.57$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\renewcommand{\thetable}{S2B}
+\renewcommand{\theHtable}{S2B}
+\begin{table}[h]
+\centering
+\caption{Independent temporal ($\Delta t$) convergence at fixed grid $129\times 169$ on $[-1.6,1.6]\times[-2.2,2.2]$ and domain-enlargement check at fixed $h_1=0.025$ ($\Delta t=0.0025$).}
+\label{tab:S_conv_dt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Run / Perturbation & $\max_t |\gen - \gen_{.0025}|$ & $\max_t |\eta - \eta_{.0025}|$ & $\gen(18.0)$ & $\eta_{\max}$ \\
+\midrule
+$\Delta t = 0.0200$ ($129\times 169$, $1.6\times 2.2$) & $9.385\times 10^{-3}$ & $2.387\times 10^{-1}$ & $0.6565902$ & --- \\
+$\Delta t = 0.0100$ ($129\times 169$, $1.6\times 2.2$) & $4.087\times 10^{-3}$ & $1.272\times 10^{-1}$ & $0.6564519$ & --- \\
+$\Delta t = 0.0050$ ($129\times 169$, $1.6\times 2.2$) & $1.373\times 10^{-3}$ & $4.295\times 10^{-2}$ & $0.6563825$ & --- \\
+$\Delta t = 0.0025$ ($129\times 169$, $1.6\times 2.2$) & $0$ (ref) & $0$ (ref) & $0.6563477$ & $0.4671268$ \\
+$\Delta t = 0.00125$ ($129\times 169$, $1.6\times 2.2$) & --- & --- & $0.6563303$ & $0.4675020$ \\
+Enlarged domain ($161\times 201$, $2.0\times 2.62$, $\Delta t=0.0025$) & $<10^{-7}$ & $<10^{-7}$ & $0.6563477$ & $0.4671268$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\setcounter{table}{2}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/figS2_exp3a_convergence.pdf}
+  \caption{Fixed-domain ($[-1.6,1.6]\times[-2.2,2.2]$, $\Delta t=0.0025$) spatial convergence of Experiment~3A across $65\times 85 \to 129\times 169 \to 257\times 337$.}
+  \label{fig:S2}
+\end{figure}
+
+\subsection{Experiment 3C: Compact 2-Layer SiLU MLP ($d=7$) Protocol and Conditional Bootstrap Diagnostics}
+\paragraph{Frozen protocol, exact timestamps, and runtime metadata.}
+Inputs $X=\{(-1,-1),(-1,1),(1,-1),(1,1)\}$ ($n=4$); uniform task prior $P(\Theta=+1)=P(\Theta=-1)=1/2$ with clean labels $y_i^*(\Theta)=\Theta x_{i,1}x_{i,2}$; all $16$ dataset realizations $S\in\{-1,+1\}^4$ weighted exactly by $P(S|\Theta)=(1-\varepsilon)^{k(S,\Theta)}\varepsilon^{4-k(S,\Theta)}$ ($\varepsilon=0.35$, $\eta_{\chi^2}^\star=0.713867$, prior $\rho_m^2(S;\Theta)=0.2884$). Architecture: $f_w(x)=a_1\mathrm{SiLU}(u_1^\top x)+a_2\mathrm{SiLU}(u_2^\top x)+c$ ($d=7$ parameters), initialized i.i.d.\ $W_0\sim\mathcal{N}(0, 0.20^2 I_7)$ across $16\times 16{,}384 = 262{,}144$ trajectories evolved by $2\mathrm{nd}$-order stochastic Heun ($\Delta t=0.01$, $D=0.015$, $\lambda=0.04$). Executed under Python 3.12.16, PyTorch 2.15.0, NumPy 2.5.5, Apple Silicon MPS, \texttt{float32}, seed \texttt{2027} (\texttt{lab/exp3c\_v3\_fixed.py}; derived outputs saved in \texttt{paper/data/exp3c\_v3\_results.npz}). Risk traces are recorded every $10$ steps ($\Delta t_{\mathrm{trace}} = 0.10$) so all $12$ diagnostic snapshots and $[0.50, 20.00]$ endpoints match exact timestamps, with centered finite differences $[\gen(t+0.1)-\gen(t-0.1)]/0.2$. A paired Brownian-coupling Heun check ($\Delta t_{\mathrm{fine}}=0.005$ vs $\Delta t_{\mathrm{coarse}}=0.01$ with identical $W_0$ and $\Delta B_{\mathrm{coarse}}=\Delta B_{\mathrm{fine},1}+\Delta B_{\mathrm{fine},2}$ across $K=2{,}048$ trajectories/dataset, seed \texttt{2104}, archived in \texttt{exp3c\_v3\_results.npz}) gives paired fine-minus-coarse differences $\Delta\gen \pm \mathrm{SE}$ of $+5.41\times 10^{-7}\pm 6.53\times 10^{-7}$ ($t=0.5$), $-2.03\times 10^{-7}\pm 2.04\times 10^{-6}$ ($t=10$), and $-5.61\times 10^{-6}\pm 3.59\times 10^{-6}$ ($t=20$), confirming $\gen(t)$ step-size stability at these three checkpoints (testing velocity-estimator or cross-term step-size sensitivity would require separate paired training). Trajectories are split strictly into $K_{\mathrm{tr}}=7{,}168$ train (standardization fitted strictly on train), $K_{\mathrm{val}}=2{,}048$ validation (per-channel early stopping plus ray calibration $\alpha_b^\star = \mathrm{clip}(A_b^{\mathrm{val}}/B_b^{\mathrm{val}}, 0, 1.2)$), and $K_{\mathrm{te}}=7{,}168$ blind test trajectories. Velocity nets use one hidden layer ($M=112$ for base/$\Theta$, $M=64$ for $S$) with exact analytic divergence
+\begin{equation}
+  \nabla_w\cdot g(w) = \sum_{m=1}^M \left(\sum_{i=1}^d \frac{(W_2)_{i,m}(W_1)_{m,i}}{\sigma_{w,i}}\right)\sigma'(W_1\tilde{w}+b_1)_m + \sum_{i=1}^d \frac{A_{i,i}}{\sigma_{w,i}}.
+\end{equation}
+
+\paragraph{Conditional Dirichlet(1) Bayesian bootstrap and estimator diagnostics.}
+Conditional on the fitted velocity nets and validation calibration scalars, we generate $500$ stratified $\mathrm{Dirichlet}(1)$ (normalized exponential) weight vectors per dataset over the $K_{\mathrm{te}}$ held-out test trajectories, reusing the \textit{same} per-trajectory weight vector across all $12$ snapshots to obtain coherent $95\%$ CIs for trajectory-level regression and integral metrics. These conditional CIs quantify held-out trajectory sampling variance only (not training, network architecture, step-size, or estimator bias). FP channel differences apply nonnegative projection $\max(\Delta J, 0)$ (subtracting two variational lower bounds does not guarantee a lower bound); Table~\ref{tab:S_exp3c} therefore reports $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{FP}}$, $L^2$ channel norms, the three-channel closure gap $(\dot{\Sigma}_{\mathrm{base}}+\dot{\Sigma}_{\mathrm{gen}}+\dot{\Sigma}_{\mathrm{memo}})/\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{FP}}-1$, all three \textit{signed} normalized cross terms $(c_{01},c_{12},c_{02})/\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{FP}}$, internal antithetic midpoint variational checks at $\Delta t_{\mathrm{CJ}}\in\{0.005,0.0025\}$ (using the same fitted $g_S$, checking functional implementation consistency rather than independent approximation bias; blind $A/B$ ratios remain in $[0.974, 1.011]$ across all $12$ snapshots and are archived in the \texttt{.npz}), both $\eta_{\mathrm{gen}}$ ($L^2$ and FP) with paired difference CIs $\eta_{\mathrm{FP}}-\eta_{L^2}$, and reconstructed $D\dot{I}_{\mathrm{memo}}$ with CIs. Regressing velocity-reconstructed $\dot{\gen}_{\mathrm{vel}}$ against centered-difference empirical $\dd\gen/\dd t$ on exact timestamps $[0.50, 20.00]$ gives Pearson $r=0.99987\,[0.99955,0.99991]$, slope $1.0113\,[1.0023,1.0181]$, intercept $-0.00144\,[-0.00214,-0.00071]$, and integrated relative error $0.83\%\,[0.57\%,1.07\%]$ ($+0.61737$ vs exact $+0.62256$).
+
+\begin{table}[h]
+\centering
+\caption{Held-out 3-channel estimator diagnostics and 95\% conditional Bayesian-bootstrap intervals ($500$-resample $\mathrm{Dirichlet}(1)$, fixed fitted nets) for Experiment~3C (seed \texttt{2027}, MPS/\texttt{float32}, $262{,}144$ trajectories, $d=7$ \texttt{SiLU} MLP, $\eta_{\chi^2}^\star=0.7139$).}
+\label{tab:S_exp3c}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$t$ & $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{FP}}$ [95\% CI] & $L^2$ (b,g,m) & Clos. & Signed cross $(01,12,02)\%$ & CJ $(.005,.0025)$ & $\eta_{L^2}$ / $\eta_{\mathrm{FP}}$ & $(\eta_{\mathrm{FP}}{-}\eta_{L^2})$ CI & $D\dot{I}_{\mathrm{memo}}$ [95\% CI] \\
+\midrule
+$0.5$ & $8.214\,[8.179,8.250]$ & $(3.86,.014,4.26)$ & $-1.0\%$ & $(-0.0,-0.1,+1.3)$ & $(0.07,0.05)\%$ & $.0032 / .0018$ & $[-.0018,-.0011]$ & $+.0231\,[+.0228,+.0235]$ \\
+$1.0$ & $4.530\,[4.511,4.549]$ & $(3.28,.017,1.25)$ & $+0.3\%$ & $(-0.2,-0.2,+0.1)$ & $(0.24,0.12)\%$ & $.0137 / .0086$ & $[-.0061,-.0042]$ & $+.0163\,[+.0161,+.0165]$ \\
+$1.5$ & $3.342\,[3.329,3.356]$ & $(2.61,.022,0.72)$ & $+0.3\%$ & $(-0.1,-0.0,+0.3)$ & $(0.02,0.06)\%$ & $.0293 / .0245$ & $[-.0063,-.0031]$ & $+.0132\,[+.0131,+.0133]$ \\
+$2.0$ & $2.927\,[2.917,2.940]$ & $(2.36,.023,0.57)$ & $+0.9\%$ & $(-0.2,-0.2,+0.2)$ & $(0.04,0.06)\%$ & $.0391 / .0294$ & $[-.0115,-.0081]$ & $+.0114\,[+.0113,+.0115]$ \\
+$3.0$ & $2.498\,[2.486,2.510]$ & $(2.08,.022,0.42)$ & $+1.0\%$ & $(-0.0,-0.0,-0.2)$ & $(0.00,0.10)\%$ & $.0489 / .0465$ & $[-.0043,-.0007]$ & $+.0099\,[+.0098,+.0099]$ \\
+$4.5$ & $1.599\,[1.588,1.611]$ & $(1.42,.015,0.22)$ & $+3.6\%$ & $(-0.1,-0.4,-1.2)$ & $(0.02,0.23)\%$ & $.0644 / .0672$ & $[-.0003,+.0056]$ & $+.0053\,[+.0052,+.0053]$ \\
+$6.0$ & $0.879\,[0.870,0.887]$ & $(0.77,.014,0.15)$ & $+5.8\%$ & $(-0.3,-0.3,-2.9)$ & $(0.09,0.17)\%$ & $.0875 / .0950$ & $[+.0030,+.0119]$ & $-.0004\,[-.0004,-.0003]$ \\
+$8.0$ & $0.431\,[0.425,0.437]$ & $(0.33,.017,0.12)$ & $+7.6\%$ & $(-0.2,-0.5,-5.7)$ & $(0.04,0.48)\%$ & $.1224 / .1381$ & $[+.0103,+.0212]$ & $-.0060\,[-.0060,-.0059]$ \\
+$10.0$ & $0.270\,[0.266,0.275]$ & $(0.16,.021,0.11)$ & $+7.8\%$ & $(-0.1,-0.6,-5.3)$ & $(0.51,0.46)\%$ & $.1623 / .1811$ & $[+.0128,+.0268]$ & $-.0071\,[-.0072,-.0070]$ \\
+$13.0$ & $0.172\,[0.168,0.176]$ & $(0.09,.017,0.09)$ & $+10.9\%$ & $(-0.2,-0.9,-6.8)$ & $(0.67,0.48)\%$ & $.1667 / .1991$ & $[+.0252,+.0397]$ & $-.0066\,[-.0066,-.0065]$ \\
+$16.0$ & $0.110\,[0.106,0.113]$ & $(0.05,.012,0.06)$ & $+13.3\%$ & $(-0.8,-1.7,-5.5)$ & $(0.16,1.08)\%$ & $.1635 / .1823$ & $[+.0097,+.0278]$ & $-.0049\,[-.0050,-.0049]$ \\
+$20.0$ & $0.058\,[0.056,0.061]$ & $(0.03,.006,0.04)$ & $+18.8\%$ & $(+0.5,-3.1,-15.0)$ & $(1.51,1.06)\%$ & $.1448 / .1790$ & $[+.0194,+.0499]$ & $-.0041\,[-.0041,-.0040]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Dimension and Sample-Size Benchmark ($d = 4, 8, 16, 32$)}
+To benchmark finite-sample degradation of the unconstrained residual-MLP estimator Eq.~(20) as dimension $d$ increases and training sample size $K_{\mathrm{tr}}$ varies, we evaluate a single-run ($16$-component: $2$ tasks, $8$ disjoint datasets/task) isotropic Gaussian-mixture OU model ($\kappa=1.0, D=0.25, V_0=0.20, t=0.70$, seed \texttt{2028}, Python 3.12.16, PyTorch 2.15.0, NumPy 2.5.5, MPS/\texttt{float32} estimator vs \texttt{float64} reference; derived outputs and component centers stored in \texttt{paper/data/fp\_scaling\_v3.npz}). Note that each dataset uniquely determines its task ($S\to\Theta$ deterministic), differing structurally from Experiment~3C's overlapping XOR posterior. At time $t$, $W_t|S=s \sim \mathcal{N}((1-e^{-\kappa t})s, V_t I_d)$ ($V_t = V_0 e^{-2\kappa t} + \frac{D}{\kappa}(1-e^{-2\kappa t})$), so the exact closed-form sample-level total EP is
+\begin{equation}
+  \dot{\Sigma}_{\mathrm{tot}}^{\mathrm{exact}} = \frac{1}{D}\left[d\,V_t\!\left(\frac{D}{V_t} - \kappa\right)^2 + \kappa^2 e^{-2\kappa t}\,\E\big[\|S\|^2\big]\right],
+  \label{eq:S_exact_bench}
+\end{equation}
+while exact closed-form posterior velocity fields $v_{\mathrm{base}}, v_\Theta, v_S$ are evaluated in \texttt{float64} over $16\times 8{,}192 = 131{,}072$ equal-stratum reference points ($a_s=1/16$, $n_s=8{,}192$) to provide high-precision Monte Carlo references for $\eta_{\mathrm{gen}}^{\mathrm{ref}}$ alongside exact \textit{stratified} Monte Carlo standard errors ($\mathrm{SE}(\hat{T})=\sqrt{\sum_s a_s^2 s_{T,s}^2/n_s}$, with linearized influence variable $\psi_{s,i}=(G_{s,i}-\hat{\eta}T_{s,i})/\hat{T}$ for $\eta_{\mathrm{gen}}^{\mathrm{ref}}$; all four MC total-EP means agree with exact analytical Eq.~\eqref{eq:S_exact_bench} within $1.80\,\mathrm{SE}$, i.e., within $2\,\mathrm{SE}$). Table~\ref{tab:S_scale} and Fig.~\ref{fig:S3} report both benchmarked quantities: at $K_{\mathrm{tr}}=4{,}096$, raw total-EP errors relative to exact Eq.~\eqref{eq:S_exact_bench} are $1.43\%$ ($d=4$) and $8.78\%$ ($d=8$), rising above $20\%$ at $d=16$ ($23.24\%$) and $d=32$ ($41.71\%$), while $\eta_{\mathrm{gen}}$ ratio errors stay in $2.19\%\text{--}9.31\%$ on this single-run benchmark (we do not extrapolate an asymptotic $d, K_{\mathrm{tr}}$ scaling law or causal bias-cancellation mechanism from two sample sizes and fresh per-$d$ centers, nor claim full-channel accuracy beyond these two reported metrics).
+
+\begin{table}[h]
+\centering
+\caption{Single-run dimension and sample-size benchmark (seed \texttt{2028}, MPS/\texttt{float32} estimator vs exact analytical $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{exact}}$ and $131{,}072$-sample equal-stratum \texttt{float64} MC reference with exact stratified $\mathrm{SE}$).}
+\label{tab:S_scale}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$d$ & $K_{\mathrm{tr}}$ & $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{exact}}$ & MC $\dot{\Sigma}_{\mathrm{tot}} \pm \mathrm{SE}$ & $J_S^{\mathrm{FP}}$ & Rel.\ err.\ ($\dot{\Sigma}_{\mathrm{tot}}$) & MC $\eta_{\mathrm{gen}}^{\mathrm{ref}} \pm \mathrm{SE}$ & $\hat{\eta}_{\mathrm{gen}}$ ($L^2$) & Rel.\ err.\ ($\eta_{\mathrm{gen}}$) \\
+\midrule
+$4$  & $1024$ & $1.1811$ & $1.1817 \pm .0003$ & $1.123$ & $4.92\%$  & $0.4310 \pm .0011$ & $0.4247$ & $1.45\%$ \\
+$4$  & $4096$ & $1.1811$ & $1.1817 \pm .0003$ & $1.164$ & $1.43\%$  & $0.4310 \pm .0011$ & $0.4404$ & $2.19\%$ \\
+$8$  & $1024$ & $1.0097$ & $1.0095 \pm .0003$ & $0.671$ & $33.51\%$ & $0.5141 \pm .0010$ & $0.4415$ & $14.13\%$ \\
+$8$  & $4096$ & $1.0097$ & $1.0095 \pm .0003$ & $0.921$ & $8.78\%$  & $0.5141 \pm .0010$ & $0.4999$ & $2.77\%$ \\
+$16$ & $1024$ & $1.0559$ & $1.0558 \pm .0003$ & $0.406$ & $61.53\%$ & $0.5015 \pm .0010$ & $0.4269$ & $14.88\%$ \\
+$16$ & $4096$ & $1.0559$ & $1.0558 \pm .0003$ & $0.810$ & $23.24\%$ & $0.5015 \pm .0010$ & $0.4548$ & $9.31\%$ \\
+$32$ & $1024$ & $1.1680$ & $1.1684 \pm .0003$ & $0.187$ & $84.00\%$ & $0.4563 \pm .0010$ & $0.4024$ & $11.80\%$ \\
+$32$ & $4096$ & $1.1680$ & $1.1684 \pm .0003$ & $0.681$ & $41.71\%$ & $0.4563 \pm .0010$ & $0.4330$ & $5.10\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/figS3_variational_fp_scaling.pdf}
+  \caption{Dimension and sample-size benchmark ($d=4\text{--}32$, $K_{\mathrm{tr}}\in\{1024,4096\}$) of the variational FP velocity estimator Eq.~(20) against exact analytical $\dot{\Sigma}_{\mathrm{tot}}^{\mathrm{exact}}$ and $131{,}072$-sample equal-stratum \texttt{float64} MC $\eta_{\mathrm{gen}}^{\mathrm{ref}}$ (exact stratified $\mathrm{SE}\le 0.0011$).}
+  \label{fig:S3}
+\end{figure}
+
+\subsection{Methodological Note on Pathwise Quadrature in High-Dimensional Networks}
+In an earlier version (v1) of this manuscript, we reported trajectory-level Stratonovich midpoint quadrature $\int (F_S - F_\Theta^{\mathrm{pop}})\circ\dd W_t$ during modular-addition grokking~\cite{gromov2023grokking} ($d=4{,}224$, $p=11$, $70\%$ train split; prior pathwise quadrature proxy $-0.1915$ vs $\Delta\gen = -0.1970$, $2.79\%$ discrete-step quadrature error at $\eta=0.45, D=10^{-6}$, with force-mismatch power $\|F_S-F_\Theta^{\mathrm{pop}}\|^2/(4D)$ dropping $7.7\times$). Because $\int \nabla(R_\Theta - \hat{R}_S)\circ\dd W_t = \Delta(R_\Theta - \hat{R}_S)$ is an exact pathwise chain-rule identity (and because defining $R_\Theta$ over all $121$ uniform pairs introduces the factor $1 - n_{\mathrm{train}}/121 \approx 0.30$ relative to the holdout-minus-train gap), this quadrature checks step-size discretization rather than separating $\Sigma_{\mathrm{memo}}$, $I_{\mathrm{memo}}$, and $W_{\mathrm{bias}}$. We therefore removed it from the main text and retained direct three-channel verification strictly where channel velocities are explicitly estimated or benchmarked (Experiments~1, 3A, 3C, and Table~\ref{tab:S_scale}).
+
+\bibliography{refs}
+
+\end{document}
