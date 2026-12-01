@@ -619,6 +619,11 @@ def convert_inline_tex(text, cite_map, ref_map, mode="html"):
             "texttt",
             lambda s: "<code>" + s.replace(r"\_", "_").replace(r"\&", "&amp;") + "</code>",
         )
+        text = replace_cmd_balanced(
+            text,
+            "url",
+            lambda s: f'<a href="{s}" style="color:#1b4f9c;text-decoration:none;word-break:break-all;"><code>{s}</code></a>',
+        )
     else:
         text = replace_cmd_balanced(text, "textit", lambda s: f"*{convert_inline_tex(s, cite_map, ref_map, mode)}*")
         text = replace_cmd_balanced(text, "emph", lambda s: f"*{convert_inline_tex(s, cite_map, ref_map, mode)}*")
@@ -627,6 +632,11 @@ def convert_inline_tex(text, cite_map, ref_map, mode="html"):
             text,
             "texttt",
             lambda s: "`" + s.replace(r"\_", "_").replace(r"\&", "&") + "`",
+        )
+        text = replace_cmd_balanced(
+            text,
+            "url",
+            lambda s: f"<{s}>",
         )
 
     text = text.replace("``", "“").replace("''", "”")

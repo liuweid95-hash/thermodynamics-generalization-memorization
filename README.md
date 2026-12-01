@@ -1,6 +1,9 @@
 # Finite-Time Nonequilibrium Thermodynamics of Generalization and Memorization
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24710464.svg)](https://doi.org/10.5281/zenodo.24710464)
+
 **Author:** Weida Liu (`liuweid95@gmail.com`) — *Independent Researcher*  
+**Zenodo Concept DOI (always latest version):** [`10.5281/zenodo.24710464`](https://doi.org/10.5281/zenodo.24710464) (v3.0.0 Record: [`10.5281/zenodo.24710465`](https://doi.org/10.5281/zenodo.24710465))  
 **Manuscript:** [Complete PDF (Main + Supplemental Material, 18 pp.)](paper/Manuscript_v3_Complete_EN.pdf) · [Main Text (8 pp.)](paper/Manuscript_v3_Main_EN.pdf) · [Supplemental Material (10 pp.)](paper/Manuscript_v3_SM_EN.pdf)  
 **Target Venue:** *Physical Review E* (Regular Article) & arXiv (`cond-mat.stat-mech` / `cs.LG`)  
 **Date:** December 1, 2026
@@ -107,9 +110,11 @@ The author conceived the research questions, physical framework, and study desig
 
 ```bibtex
 @misc{liu2026finitetime,
-  author = {Weida Liu},
-  title  = {Finite-Time Nonequilibrium Thermodynamics of Generalization and Memorization},
-  year   = {2026},
-  url    = {https://github.com/liuweid95-hash/thermodynamics-generalization-memorization}
+  author    = {Weida Liu},
+  title     = {Finite-Time Nonequilibrium Thermodynamics of Generalization and Memorization},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24710464},
+  url       = {https://doi.org/10.5281/zenodo.24710464}
 }
 ```

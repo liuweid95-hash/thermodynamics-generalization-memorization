@@ -9,6 +9,7 @@ authors:
     affiliation: "Independent Researcher"
 version: "3.0.0"
 date-released: "2026-12-01"
+doi: "10.5281/zenodo.24710464"
 license: "MIT"
 repository-code: "https://github.com/liuweid95-hash/thermodynamics-generalization-memorization"
 keywords:
