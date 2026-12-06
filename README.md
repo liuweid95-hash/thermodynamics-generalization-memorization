@@ -26,9 +26,9 @@ under continuous-time overdamped Langevin dynamics, this work develops a finite-
    - Proves pointwise and global ceilings $\eta_{\mathrm{gen}}(w,t) \le \rho_m^2(S;\Theta \mid W_t=w) \le \eta_{\chi^2}^\star(P_{\Theta|S})$ on data-dependent dissipation allocation under isotropic, scalar, or simultaneously congruently diagonalizable diffusion (saturated identically in a 1D three-level Gaussian OU learner).
    - Proves **universal binary-task immunity** ($|\Theta|=2$) even under arbitrary noncommuting symmetric positive-definite (SPD) diffusion, while constructing explicit static and finite-time 2D dynamical SDE counterexamples showing that multiclass tasks ($|\Theta| \ge 3$) with noncommuting data-dependent diffusion can breach this scalar ceiling both instantaneously and cumulatively.
 3. **Generalization-Gap Thermodynamic Accounting Identity & Bias-Flow Work (Theorem 3):**
-   - Under isotropic gradient-driven dynamics (and its Riemannian Einstein-relation extension), derives the exact identity
+   - Under isotropic gradient-driven dynamics (and a common Einstein-relation mobility), derives the exact identity
      $$\frac{\mathrm{d}}{\mathrm{d}t}\mathrm{gen}(t) = D(t)\dot{\Sigma}_{\mathrm{memo}}(t) + D(t)\dot{I}_{\mathrm{memo}}(t) + \dot{W}_{\mathrm{bias}}(t),$$
-     where $\dot{W}_{\mathrm{bias}} = \mathbb{E}[(F_\Theta - F_\Theta^{\mathrm{pop}})\cdot v_\Theta]$ measures the mechanical work performed by the conditioning-induced selection-bias force along the task-averaged probability current. Because $D\dot{\Sigma}_{\mathrm{memo}} \ge 0$ strictly forbids dissipation from narrowing the generalization gap, this identity pinpoints $W_{\mathrm{bias}}$ as the exact channel that carries the leading variation whenever information erasure ($D\dot{I}_{\mathrm{memo}} < 0$) is absent or subdominant.
+     where $\dot{W}_{\mathrm{bias}} = \mathbb{E}[(F_\Theta - F_\Theta^{\mathrm{pop}})\cdot v_\Theta]$ is an effective force–current pairing between the conditioning-induced selection-bias force and the task-averaged probability current. Because $D\dot{\Sigma}_{\mathrm{memo}} \ge 0$ strictly forbids dissipation from narrowing the generalization gap, a decrease in $\mathrm{gen}(t)$ requires negative information change or negative bias-flow work; whenever $\dot{I}_{\mathrm{memo}} \ge 0$, negative bias-flow work is strictly necessary for gap reduction.
 4. **Four-Level Marchenko–Pastur Regression & Hessian-Aligned Diffusion (Theorem 4):**
    - Separates the conditioned-design label-noise channel from the extensive covariate channel via a four-level filtration $\sigma(W_t)\subset\sigma(W_t,\Theta)\subset\sigma(W_t,\Theta,X)\subset\sigma(W_t,\Theta,X,Y)$.
    - Contrasts finite-temperature isotropic null-space thermal flooding (Regime A) against ridgeless minimum-norm double descent (Regime B) and rank-deficient Hessian-aligned diffusion $\mathbf{D}=D_0\hat{H}$, which suppresses null-space flooding while producing a logarithmic dissipation cusp for positive active-mode initialization ratios $r>0$.
@@ -97,9 +97,9 @@ python scripts/mlp_variational_benchmark.py
 
 ---
 
-## Acknowledgments & AI-Assistance Disclosure
+## AI Use Disclosure
 
-The author conceived the research questions, theoretical framework, and study design, and takes full responsibility for all scientific claims, derivations, and results. Large language models (Gemini and GPT) were used as auxiliary tools for symbolic algebra checks, numerical scripting, and English language editing; all proofs, counterexamples, and numerical results were independently verified and reproduced by the author using the archived verification scripts.
+The author conceived the research questions, theoretical framework, and study design, and takes full responsibility for the final mathematical arguments, code, data, and all scientific claims. Large language model tools—Google Gemini (Gemini 4.0 Neon via Antigravity) and OpenAI GPT (GPT 6.2 Sol)—were used to assist with symbolic algebra and derivation checks, counterexample search, numerical implementation, technical review, and English manuscript editing. Selected analytical examples, counterexamples, and numerical benchmarks were tested and reproduced using the archived verification scripts, while all mathematical proofs and revisions were reviewed and finalized by the author.
 
 ---
 
