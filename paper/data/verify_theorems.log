@@ -1,14 +1,14 @@
 Runtime metadata: Python 3.12.16, NumPy 2.5.5, OS macOS-27.0-arm64-arm-64bit
 
 ====================================================================================================
-[R3-S1.2] ARITHMETIC-MIDPOINT DENSITY-RATIO PROOF REGRESSION TEST (d=1, D=1, F_s=s, t=1, W_m=0)
+[TEST 1] ARITHMETIC-MIDPOINT DENSITY-RATIO REGRESSION TEST (d=1, D=1, F_s=s, t=1, W_m=0)
 ====================================================================================================
   Exact target (1/D)*E[||v_S - v_bar||^2 | W_m=0] = 4/9 = 0.4444444444; 4*phi(1)/9 = 0.107543
   h=1e-02 | (4/h)*I_exact=0.4432134770 (err=1.23e-03) | old E|r_h|/h=0.10868 (O(1)!) | new E[r_tilde^2]/h=1.81e-06 (o(1)!)
   h=1e-03 | (4/h)*I_exact=0.4443210238 (err=1.23e-04) | old E|r_h|/h=0.10897 (O(1)!) | new E[r_tilde^2]/h=1.83e-08 (o(1)!)
   h=1e-04 | (4/h)*I_exact=0.4444320991 (err=1.23e-05) | old E|r_h|/h=0.10900 (O(1)!) | new E[r_tilde^2]/h=1.83e-10 (o(1)!)
 ====================================================================================================
-[F-R2-1] SUFFICIENT (NOT NECESSARY) CONDITION FOR pi/4 BOUND IN EQ. (19)
+[TEST 2] SUFFICIENT (NOT NECESSARY) CONDITION FOR pi/4 BOUND IN EQ. (19)
 ====================================================================================================
   v0_tilde=0.111111 (thresh=0.111111) | rho_min=1.000000 | exact integral=0.1449767385 vs pi/16=0.1963495408 | upper_bound=0.1963495408
   v0_tilde=0.125000 (thresh=0.111111) | rho_min=0.888889 | exact integral=0.1509668258 vs pi/16=0.1963495408 | upper_bound=0.2038040070
@@ -16,14 +16,14 @@ Runtime metadata: Python 3.12.16, NumPy 2.5.5, OS macOS-27.0-arm64-arm-64bit
   Exact critical v0_tilde*(gamma=0.25) where integral == pi/16: 0.2778040466 (> 1/9 = 0.1111111111)
 
 ====================================================================================================
-[F-R2-2] GENERAL FIXED r > 0 LOGARITHMIC CUSP G(beta, r) ~ (pi/2)*sqrt(beta*r)
+[TEST 3] GENERAL FIXED r > 0 LOGARITHMIC CUSP G(beta, r) ~ (pi/2)*sqrt(beta*r)
 ====================================================================================================
   r=0.25 | beta=1e+02: ratio=0.86067 | beta=1e+04: ratio=0.97916 | beta=1e+06: ratio=0.99719
   r=1.00 | beta=1e+02: ratio=0.78965 | beta=1e+04: ratio=0.96432 | beta=1e+06: ratio=0.99497
   r=4.00 | beta=1e+02: ratio=0.72050 | beta=1e+04: ratio=0.94455 | beta=1e+06: ratio=0.99155
 
 ====================================================================================================
-[M-R2-2] REGIME B TOTAL DISSIPATION & GAUSSIAN KL BOUNDS (TWO-SIDED AROUND gamma=1)
+[TEST 4] REGIME B TOTAL DISSIPATION & GAUSSIAN KL BOUNDS (TWO-SIDED AROUND gamma=1)
 ====================================================================================================
   gamma=0.5 | D*Sigma_tot(inf) <= 0.874502 <= analytic O(1) bound 0.875250 (uniform across gamma=1!)
   gamma=0.9 | D*Sigma_tot(inf) <= 0.972695 <= analytic O(1) bound 0.975250 (uniform across gamma=1!)
@@ -31,7 +31,7 @@ Runtime metadata: Python 3.12.16, NumPy 2.5.5, OS macOS-27.0-arm64-arm-64bit
   gamma=2.0 | D*Sigma_tot(inf) <= 0.999751 <= analytic O(1) bound 1.000250 (uniform across gamma=1!)
 
 ====================================================================================================
-[M-R2-4] HIGH-PRECISION 2D DYNAMICAL SDE (GH 21/41/61 + ADAPTIVE QUAD) & ALTERNATE COMMUTING CHECK
+[TEST 5] HIGH-PRECISION 2D DYNAMICAL SDE (GH 21/41/61 + ADAPTIVE QUAD) & ALTERNATE COMMUTING CHECK
 ====================================================================================================
   GH order 21: eta_gen(0.070) = 0.445129892113
   GH order 41: eta_gen(0.070) = 0.445129892113
@@ -39,15 +39,15 @@ Runtime metadata: Python 3.12.16, NumPy 2.5.5, OS macOS-27.0-arm64-arm-64bit
   Instantaneous crossing t_inst = 0.07406397658
   Adaptive cumulative: eta_cum(0.10) = 0.448246841341, eta_cum(0.14) = 0.444451161816, T_cum = 0.14217346097
   Alternate commuting family (swapped axis on D_2): max eta = 0.4404497106 < 0.4442342942
-  Saved updated v3 paper/figures/fig4_matrix_carnot_dynamical.{pdf,png}
+  Saved paper/figures/fig4_matrix_carnot_dynamical.{pdf,png}
 
 ====================================================================================================
-REBUILDING UPDATED v3 FIG. 2 (HONEST r_j=1 & RESIDUAL LABELS)
+REBUILDING FIG. 2 (MARCHENKO-PASTUR & HESSIAN-ALIGNED DIFFUSION)
 ====================================================================================================
-  Saved updated v3 paper/figures/fig2_mp_double_descent.{pdf,png}
+  Saved paper/figures/fig2_mp_double_descent.{pdf,png}
 
 ====================================================================================================
-[M-R2-6] EXP 3A FIXED-WINDOW [0.88, 18.00] STAGE-2 BUDGET + dt=0.00125 TEMPORAL CHECK
+[TEST 6] 2D SADDLE PDE FIXED-WINDOW [0.88, 18.00] STAGE-2 BUDGET + dt=0.00125 TEMPORAL CHECK
 ====================================================================================================
   Grid  65x 85 (own t_peak=0.96) on FIXED [0.88, 18.00]: D*Sm=+0.0060861, D*dIm=+0.0033466, Wb=-0.1829341 | sum=-0.1735013 vs exact=-0.1546993 (rel=12.154%, loc_dgen(t>=.80)=1.274e-01)
   Grid 129x169 (own t_peak=0.92) on FIXED [0.88, 18.00]: D*Sm=+0.0060852, D*dIm=+0.0033481, Wb=-0.1704655 | sum=-0.1610322 vs exact=-0.1559964 (rel=3.228%, loc_dgen(t>=.80)=2.738e-02)
@@ -55,4 +55,4 @@ REBUILDING UPDATED v3 FIG. 2 (HONEST r_j=1 & RESIDUAL LABELS)
   Empirical fixed-window Stage-2 refinement orders: p1=1.91, p2=1.57
   Temporal check 129x169 at dt=0.00125: gen(18.0) = 0.6563303199, eta_max = 0.4675019961
 
-ALL v3 ANALYTICAL, SDE, AND EXP 3A VERIFICATIONS COMPLETED!
+ALL ANALYTICAL, DYNAMICAL SDE, MARCHENKO-PASTUR, AND 2D PDE VERIFICATIONS COMPLETED!

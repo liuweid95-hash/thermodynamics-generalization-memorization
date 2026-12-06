@@ -1,4 +1,4 @@
-# Reproducibility & Build Guide (v3 Camera-Ready)
+# Reproducibility & Build Guide
 
 **Manuscript**: *Finite-Time Nonequilibrium Thermodynamics of Generalization and Memorization*  
 **Author**: Weida Liu (Independent Researcher)
@@ -21,27 +21,35 @@ pip install numpy scipy matplotlib torch
 
 ## 2. Running All Verification Scripts (From Repository / Unzipped Root)
 
-All scripts are 100% self-contained within this archive and must be executed from the unzipped root directory (containing `lab/`, `paper/`, `docs/`):
+All scripts are 100% self-contained within this archive and must be executed from the repository root directory (containing `scripts/` and `paper/`):
 
-1. **Analytical proofs, S1.2 Gaussian midpoint regression test, MP Theorem 4A/4B checks, Regime B two-sided bounds, 2D dynamical SDE breach (GH 21/41/61 + adaptive quad), and Exp 3A fixed-window `[0.88, 18.00]` + `dt=0.00125` PDE checks (~2 min CPU)**:
+1. **Analytical proofs, S1.2 Gaussian midpoint regression test, MP Theorem 4A/4B checks, Regime B two-sided bounds, 2D dynamical SDE breach (GH 21/41/61 + adaptive quad), and 2D saddle PDE fixed-window `[0.88, 18.00]` + `dt=0.00125` checks (~2 min CPU)**:
    ```bash
-   python lab/verify_revision_v3.py | tee paper/data/verify_v3.log
+   python scripts/verify_theorems.py | tee paper/data/verify_theorems.log
    ```
 2. **1D scalar 3-level Gaussian OU machine-precision verification (Table S1, ~2 sec CPU)**:
    ```bash
-   python lab/verify_3level_ou.py
+   python scripts/ou_1d_verification.py
    ```
 3. **1D double-well thermal annealing PDE (Experiment 1, Fig. S1, ~5 sec CPU)**:
    ```bash
-   python lab/exp1_nonlinear_fokker_planck.py
+   python scripts/pde_annealing_1d.py
    ```
-4. **Exp 3C compact $d=7$ `SiLU` MLP (seed `2027`, exact $\Delta t_{\mathrm{trace}}=0.10$, 500-resample conditional Dirichlet(1) Bayesian bootstrap, paired Brownian-coupling Heun check) + Table S4 dimension & sample-size benchmark (seed `2028`, exact analytical total EP + 131,072-sample `float64` MC with exact stratified SEs; ~6 min MPS / ~15 min CPU)**:
+4. **2D nonlinear saddle PDE standalone multi-grid spatial convergence suite (Tables S2A–S2B, Fig. S2)**:
    ```bash
-   python lab/exp3c_v3_fixed.py | tee paper/data/exp3c_v3_summary.log
+   python scripts/pde_saddle_convergence.py
    ```
-   To run only the paired Brownian-coupling Heun check and Table S4 benchmark (~45 sec):
+5. **Compact $d=7$ `SiLU` MLP (seed `2027`, exact $\Delta t_{\mathrm{trace}}=0.10$, 500-resample conditional Dirichlet(1) Bayesian bootstrap, paired Brownian-coupling Heun check) + Table S4 OU scaling benchmark (~6 min MPS / ~15 min CPU)**:
    ```bash
-   python lab/exp3c_v3_fixed.py --only-r3-updates
+   python scripts/mlp_variational_benchmark.py | tee paper/data/mlp_variational_summary.log
+   ```
+   To run only the paired Brownian-coupling Heun check and the Table S4 OU scaling benchmark (~45 sec):
+   ```bash
+   python scripts/mlp_variational_benchmark.py --heun-and-scaling | tee paper/data/ou_scaling_summary.log
+   ```
+   Or run the standalone medium-dimensional ($d = 4, 8, 16, 32$) OU scaling benchmark directly (seed `2028`, exact analytical total EP + 131,072-sample `float64` MC with exact stratified SEs):
+   ```bash
+   python scripts/ou_scaling_benchmark.py
    ```
 
 ---
@@ -50,7 +58,7 @@ All scripts are 100% self-contained within this archive and must be executed fro
 
 - **Audit citations, labels, cross-references, figure paths, and TeX syntax**:
   ```bash
-  python lab/audit_prl_manuscript.py
+  python scripts/audit_manuscript.py
   ```
 - **Native REVTeX 4.2 LaTeX build (for arXiv / APS PRE submission)**:
   ```bash
@@ -58,13 +66,13 @@ All scripts are 100% self-contained within this archive and must be executed fro
   pdflatex main && bibtex main && pdflatex main && pdflatex main
   pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
   ```
-  *(Note: The included reader PDFs `Manuscript_v3_Main_EN.pdf`, `Manuscript_v3_Complete_EN.pdf` and synchronized `manuscript_complete_en.md` are generated directly from the shared canonical LaTeX/BibTeX source `paper/main.tex`, `paper/supplement.tex`, and `paper/refs.bib` via `lab/export_v3_pdf.py` + KaTeX/Chromium on systems without a local TeX Live installation.)*
+  *(Note: The included reader PDFs `Manuscript_v4_Main_EN.pdf`, `Manuscript_v4_SM_EN.pdf`, `Manuscript_v4_Complete_EN.pdf` and synchronized `manuscript_complete_en.md` are compiled directly from the shared canonical LaTeX/BibTeX source `paper/main.tex`, `paper/supplement.tex`, and `paper/refs.bib` via `scripts/export_pdf.py` + KaTeX/Chromium on systems without a local TeX Live installation.)*
 
 ---
 
 ## 4. Key Derived Archives
 
-- `paper/data/verify_v3.log` — full verification output from `lab/verify_revision_v3.py`.
-- `paper/data/exp3c_v3_summary.log` & `paper/data/exp3c_r3_updates.log` — full logs for Exp 3C, paired Brownian-coupling Heun check, and Table S4 exact stratified SE benchmark.
-- `paper/data/exp3c_v3_results.npz` — derived snapshot diagnostics, bootstrap intervals, exact-timestamp traces, and paired Heun arrays (seed `2027` / `2104`).
-- `paper/data/fp_scaling_v3.npz` — derived dimension/sample-size benchmark results, exact analytical total EP, exact stratified MC SEs, and component centers `S_d4..S_d32` (seed `2028`).
+- `paper/data/verify_theorems.log` — full verification output from `scripts/verify_theorems.py`.
+- `paper/data/mlp_variational_summary.log` & `paper/data/ou_scaling_summary.log` — full logs for the $d=7$ `SiLU` MLP, paired Brownian-coupling Heun check, and Table S4 exact stratified SE benchmark.
+- `paper/data/mlp_variational_results.npz` — derived snapshot diagnostics, bootstrap intervals, exact-timestamp traces, and paired Heun arrays (seed `2027` / `2104`).
+- `paper/data/ou_scaling_results.npz` — derived dimension/sample-size benchmark results, exact analytical total EP, exact stratified MC SEs, and component centers `S_d4..S_d32` (seed `2028`).

@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-v3 Camera-Ready Verification Script (Addressing Every Single GPT & Gemini Round-2 Finding):
-  1. [F-R2-1 / Gem M1] Verify iff counterexample: gamma=1/4, sig^2=1, v0_tilde=1/8 > 1/9
+Comprehensive Analytical, 2D Dynamical SDE, Marchenko-Pastur, and 2D PDE Verification Suite:
+  1. Verify sufficient-not-necessary condition for pi/4 bound in Eq. (19): gamma=1/4, sig^2=1, v0_tilde=1/8 > 1/9
      gives integral 0.1509668258 < pi/16 = 0.1963495408 (proving rho_min>=1 is sufficient, not necessary!).
-  2. [F-R2-2] Verify G(beta, r) ~ (pi/2)*sqrt(beta*r) for r in {1, 4} (proving logarithmic cusp holds
+  2. Verify G(beta, r) ~ (pi/2)*sqrt(beta*r) for r in {1, 4} (proving logarithmic cusp holds
      for ANY fixed positive r > 0, not only bath-matched r=1!).
-  3. [M-R2-2] Verify new Regime B bounds on D*Sigma_tot(inf) and D*I(W_inf; S|Theta) on BOTH sides
+  3. Verify Regime B bounds on D*Sigma_tot(inf) and D*I(W_inf; S|Theta) on BOTH sides
      of gamma = 1 for macroscopic Gaussian init v0 = v0_tilde/d > 0.
-  4. [M-R2-4] High-order Gauss-Hermite (21, 41, 61 nodes) + adaptive quad verification of the 2D
+  4. High-order Gauss-Hermite (21, 41, 61 nodes) + adaptive quad verification of the 2D
      dynamical SDE breach (exact crossings t_inst ~ 0.074064, T_cum ~ 0.142173, cum(0.10) = 0.448247)
-     and GPT's alternate commuting family diag(1.027,0.027), diag(1.027,0.027), diag(0.027,1.027) (0.440450).
-  5. [M-R2-6] Exp 3A FIXED-WINDOW [0.88, 18.00] Stage-2 budget across ALL 3 spatial grids (65x85, 129x169, 257x337)
+     and alternate commuting family diag(1.027,0.027), diag(1.027,0.027), diag(0.027,1.027) (0.440450).
+  5. 2D saddle PDE FIXED-WINDOW [0.88, 18.00] Stage-2 budget across ALL 3 spatial grids (65x85, 129x169, 257x337)
      + finer output recording interval check (dt_rec=0.01 vs 0.04 on 257x337)
      + dt=0.00125 temporal check on 129x169.
-  6. Rebuilds updated v3 figures: fig2_mp_double_descent.{pdf,png}, fig4_matrix_carnot_dynamical.{pdf,png}.
+  6. Rebuilds publication figures: fig2_mp_double_descent.{pdf,png}, fig4_matrix_carnot_dynamical.{pdf,png}.
 """
 
 import math
@@ -30,13 +30,13 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from lab.sprint31_mp_and_anisotropic_sgd import (
+from scripts.mp_double_descent import (
     mp_active_density,
     mp_theory_isotropic,
     mp_theory_anisotropic_sgd,
     finite_n_wishart_check,
 )
-from lab.sprint32_exp3a_convergence import run_single_grid
+from scripts.pde_saddle_convergence import run_single_grid
 
 os.makedirs("paper/figures", exist_ok=True)
 os.makedirs("paper/data", exist_ok=True)
@@ -72,9 +72,9 @@ def save_both(fig, stem):
     plt.close(fig)
 
 
-def verify_FR2_1_and_FR2_2():
+def verify_mp_low_temp_and_cusp():
     print("=" * 100)
-    print("[F-R2-1] SUFFICIENT (NOT NECESSARY) CONDITION FOR pi/4 BOUND IN EQ. (19)")
+    print("[TEST 2] SUFFICIENT (NOT NECESSARY) CONDITION FOR pi/4 BOUND IN EQ. (19)")
     print("=" * 100)
     def f_ker(rho):
         return (math.pi * math.sqrt(rho) - math.log(rho)) / (2.0 * (1.0 + rho))
@@ -98,7 +98,7 @@ def verify_FR2_1_and_FR2_2():
     print(f"  Exact critical v0_tilde*(gamma=0.25) where integral == pi/16: {root_v0:.10f} (> 1/9 = {v0_thresh:.10f})")
 
     print("\n" + "=" * 100)
-    print("[F-R2-2] GENERAL FIXED r > 0 LOGARITHMIC CUSP G(beta, r) ~ (pi/2)*sqrt(beta*r)")
+    print("[TEST 3] GENERAL FIXED r > 0 LOGARITHMIC CUSP G(beta, r) ~ (pi/2)*sqrt(beta*r)")
     print("=" * 100)
     def G_exact(beta, r):
         def integ(y):
@@ -115,9 +115,9 @@ def verify_FR2_1_and_FR2_2():
         print(f"  r={r:4.2f} | " + " | ".join(vals))
 
 
-def verify_MR2_2_regimeB_bounds():
+def verify_regimeB_two_sided_bounds():
     print("\n" + "=" * 100)
-    print("[M-R2-2] REGIME B TOTAL DISSIPATION & GAUSSIAN KL BOUNDS (TWO-SIDED AROUND gamma=1)")
+    print("[TEST 4] REGIME B TOTAL DISSIPATION & GAUSSIAN KL BOUNDS (TWO-SIDED AROUND gamma=1)")
     print("=" * 100)
     tau0_sq, sig2, v0_tilde = 1.0, 0.5, 0.5
     # Exact analytical asymptotic Regime B limit of D*Sigma_tot(inf) for macroscopic Gaussian init v0 = v0_tilde/d > 0:
@@ -146,9 +146,9 @@ def verify_MR2_2_regimeB_bounds():
         print(f"  gamma={gamma:.1f} | D*Sigma_tot(inf) <= {DS_tot_ub:.6f} <= analytic O(1) bound {analytic_ub:.6f} (uniform across gamma=1!)")
 
 
-def verify_MR2_4_high_precision_sde():
+def verify_dynamical_sde_breach():
     print("\n" + "=" * 100)
-    print("[M-R2-4] HIGH-PRECISION 2D DYNAMICAL SDE (GH 21/41/61 + ADAPTIVE QUAD) & ALTERNATE COMMUTING CHECK")
+    print("[TEST 5] HIGH-PRECISION 2D DYNAMICAL SDE (GH 21/41/61 + ADAPTIVE QUAD) & ALTERNATE COMMUTING CHECK")
     print("=" * 100)
     K = np.array([[0.75, 0.20, 0.05], [0.10, 0.60, 0.30], [0.25, 0.15, 0.60]], dtype=np.float64)
     q = np.array([0.3, 0.4, 0.3], dtype=np.float64)
@@ -247,7 +247,7 @@ def verify_MR2_4_high_precision_sde():
     print(f"  Instantaneous crossing t_inst = {t_inst_cross:.11f}")
     print(f"  Adaptive cumulative: eta_cum(0.10) = {c10:.12f}, eta_cum(0.14) = {c14:.12f}, T_cum = {T_cum_cross:.11f}")
 
-    # Verify GPT's alternate commuting family diag(1.027,0.027), diag(1.027,0.027), diag(0.027,1.027):
+    # Verify alternate commuting family diag(1.027,0.027), diag(1.027,0.027), diag(0.027,1.027):
     Ds_alt = [np.diag([1.027, 0.027]), np.diag([1.027, 0.027]), np.diag([0.027, 1.027])]
     def max_eta_over_aff(Ds_list):
         pT = q @ K
@@ -349,12 +349,12 @@ def verify_MR2_4_high_precision_sde():
     ax.grid(alpha=0.22)
     fig.tight_layout(w_pad=1.5)
     save_both(fig, "paper/figures/fig4_matrix_carnot_dynamical")
-    print("  Saved updated v3 paper/figures/fig4_matrix_carnot_dynamical.{pdf,png}")
+    print("  Saved paper/figures/fig4_matrix_carnot_dynamical.{pdf,png}")
 
 
-def rebuild_fig2_v3():
+def rebuild_fig2_mp():
     print("\n" + "=" * 100)
-    print("REBUILDING UPDATED v3 FIG. 2 (HONEST r_j=1 & RESIDUAL LABELS)")
+    print("REBUILDING FIG. 2 (MARCHENKO-PASTUR & HESSIAN-ALIGNED DIFFUSION)")
     print("=" * 100)
     set_prl_style()
     tau0_sq, sigma_sq, lam, D_tilde = 1.0, 0.5, 1e-3, 5e-4
@@ -424,12 +424,12 @@ def rebuild_fig2_v3():
 
     fig.tight_layout(w_pad=1.4, h_pad=1.2)
     save_both(fig, "paper/figures/fig2_mp_double_descent")
-    print("  Saved updated v3 paper/figures/fig2_mp_double_descent.{pdf,png}")
+    print("  Saved paper/figures/fig2_mp_double_descent.{pdf,png}")
 
 
-def verify_MR2_6_exp3a_fixed_window():
+def verify_pde_saddle_fixed_window():
     print("\n" + "=" * 100)
-    print("[M-R2-6] EXP 3A FIXED-WINDOW [0.88, 18.00] STAGE-2 BUDGET + dt=0.00125 TEMPORAL CHECK")
+    print("[TEST 6] 2D SADDLE PDE FIXED-WINDOW [0.88, 18.00] STAGE-2 BUDGET + dt=0.00125 TEMPORAL CHECK")
     print("=" * 100)
     # 1. Fixed window [0.88, 18.00] across all 3 grids at fixed dt=0.0025:
     rels = []
@@ -458,10 +458,10 @@ def verify_MR2_6_exp3a_fixed_window():
     print(f"  Temporal check 129x169 at dt=0.00125: gen(18.0) = {r_dt['hist']['gen_gap'][-1]:.10f}, eta_max = {np.nanmax(r_dt['hist']['eta_gen']):.10f}")
 
 
-def verify_R3_S12_gaussian_midpoint():
-    """Regression test for SM S1.2 arithmetic-midpoint density-ratio proof (GPT Round-3 Gaussian example)."""
+def verify_gaussian_midpoint_identity():
+    """Regression test for SM S1.2 arithmetic-midpoint density-ratio identity (exact 1D Gaussian test)."""
     print("\n" + "=" * 100)
-    print("[R3-S1.2] ARITHMETIC-MIDPOINT DENSITY-RATIO PROOF REGRESSION TEST (d=1, D=1, F_s=s, t=1, W_m=0)")
+    print("[TEST 1] ARITHMETIC-MIDPOINT DENSITY-RATIO REGRESSION TEST (d=1, D=1, F_s=s, t=1, W_m=0)")
     print("=" * 100)
     # Exact joint Gaussian at t=1, W_0 ~ N(0,1), D=1, F_s = s in {-1,+1} (uniform):
     # W_t|S=s ~ N(s, 3), Delta W | (W_t, S=s) ~ N(s*h, 2h), W_m = W_t + 0.5*Delta W, X = Delta W / sqrt(2h).
@@ -498,13 +498,13 @@ def verify_R3_S12_gaussian_midpoint():
 
 def main():
     print(f"Runtime metadata: Python {platform.python_version()}, NumPy {np.__version__}, OS {platform.platform()}")
-    verify_R3_S12_gaussian_midpoint()
-    verify_FR2_1_and_FR2_2()
-    verify_MR2_2_regimeB_bounds()
-    verify_MR2_4_high_precision_sde()
-    rebuild_fig2_v3()
-    verify_MR2_6_exp3a_fixed_window()
-    print("\nALL v3 ANALYTICAL, SDE, AND EXP 3A VERIFICATIONS COMPLETED!")
+    verify_gaussian_midpoint_identity()
+    verify_mp_low_temp_and_cusp()
+    verify_regimeB_two_sided_bounds()
+    verify_dynamical_sde_breach()
+    rebuild_fig2_mp()
+    verify_pde_saddle_fixed_window()
+    print("\nALL ANALYTICAL, DYNAMICAL SDE, MARCHENKO-PASTUR, AND 2D PDE VERIFICATIONS COMPLETED!")
 
 
 if __name__ == "__main__":

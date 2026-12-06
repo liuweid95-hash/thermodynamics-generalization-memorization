@@ -1,12 +1,12 @@
 ======================================================================================================================
-[R3-MINOR-1] PAIRED BROWNIAN-COUPLING HEUN CHECK (dt=0.005 minus dt=0.01, K=2,048/dataset)
+PAIRED BROWNIAN-COUPLING HEUN CHECK (dt=0.005 minus dt=0.01, K=2,048/dataset)
 ======================================================================================================================
   t= 0.5: fine=0.099454, coarse=0.099454, diff=+5.41e-07 +/- 6.53e-07
   t=10.0: fine=0.630166, coarse=0.630166, diff=-2.03e-07 +/- 2.04e-06
   t=20.0: fine=0.720478, coarse=0.720484, diff=-5.61e-06 +/- 3.59e-06
 
 ======================================================================================================================
-[M-R2-8] DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)
+DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)
          Python 3.12.16, PyTorch 2.15.0, NumPy 2.5.5, device=mps, ref=float64, est=float32, seed=2028
 ======================================================================================================================
   d= 4, K_tr=1024 | EXACT tot=1.181148 (MC=1.181691+/-0.000303, z=+1.80) | MC eta=0.4310+/-0.0011 | Est: J_S=1.123 (err= 4.92%), eta_L2=0.4247 (err= 1.45%)
@@ -17,4 +17,4 @@
   d=16, K_tr=4096 | EXACT tot=1.055884 (MC=1.055769+/-0.000285, z=-0.40) | MC eta=0.5015+/-0.0010 | Est: J_S=0.810 (err=23.24%), eta_L2=0.4548 (err= 9.31%)
   d=32, K_tr=1024 | EXACT tot=1.168028 (MC=1.168449+/-0.000297, z=+1.42) | MC eta=0.4563+/-0.0010 | Est: J_S=0.187 (err=84.00%), eta_L2=0.4024 (err=11.80%)
   d=32, K_tr=4096 | EXACT tot=1.168028 (MC=1.168449+/-0.000297, z=+1.42) | MC eta=0.4563+/-0.0010 | Est: J_S=0.681 (err=41.71%), eta_L2=0.4330 (err= 5.10%)
-  Saved updated v3 paper/figures/figS3_variational_fp_scaling.{pdf,png} (Wall=42.3s)
+  Saved paper/figures/figS3_variational_fp_scaling.{pdf,png} (Wall=42.3s)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sprint 3.2 (Brick #4): Exact-Operator & 3-Grid Convergence Verification of Exp 3A
+Exact-Operator Spatial Convergence Suite for the 2D Nonlinear Saddle PDE
 (2D Nonlinear Spontaneous Grokking Fokker-Planck PDE).
 
 Upgrades over Phase 2 exp3a_spontaneous_grokking_2d.py:
@@ -419,7 +419,7 @@ def run_single_grid(N1, N2, dt, T_end=18.0, record_dt=0.04, L1=1.6, L2=2.2, verb
 
 def main():
     print("=" * 135)
-    print("SPRINT 3.2 (BRICK #4): EXACT-OPERATOR 4-GRID CONVERGENCE STUDY FOR EXP 3A (2D SPONTANEOUS GROKKING PDE)")
+    print("EXACT-OPERATOR SPATIAL CONVERGENCE STUDY FOR 2D NONLINEAR SADDLE PDE")
     print("=" * 135)
 
     # Exact factor-of-2 hierarchy in h1: 0.05000 -> 0.02500 -> 0.01250 -> 0.00625
@@ -506,7 +506,7 @@ def main():
     ax.grid(True, which="both", alpha=0.3)
 
     fig.tight_layout()
-    out_path = "figures/sprint32_exp3a_convergence.png"
+    out_path = "paper/figures/figS2_exp3a_convergence.png"
     fig.savefig(out_path)
     print(f"Saved convergence figure to {out_path}")
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-v3 Camera-Ready Exp 3C & Medium-Dimensional Dimension/Sample-Size Benchmark
-(Resolving Every GPT M-R2-7, M-R2-8 and Gemini m5, m6 Point):
+Compact 2-Layer SiLU MLP Variational 3-Channel Estimator & Medium-Dimensional OU Scaling Benchmark:
 
 Part 1 (Exp 3C — Compact 2-Layer SiLU MLP, d=7, n=4, Noisy 2D XOR vs Anti-XOR):
   - Records risk trace EVERY 10 steps (dt_trace = 0.10) so EVERY snapshot t in
@@ -18,7 +17,7 @@ Part 1 (Exp 3C — Compact 2-Layer SiLU MLP, d=7, n=4, Noisy 2D XOR vs Anti-XOR)
       * Coherent 95% CIs on Theorem 3A Pearson r, slope, intercept, and exact [0.5, 20.0] integrated error!
   - Antithetic midpoint variational cross-check at TWO step sizes dt_cj in {0.005, 0.0025}.
   - Independent Heun SDE step-size stability check (dt = 0.005 vs 0.01 on risk/acc trace).
-  - Archives derived outputs + runtime metadata to paper/data/exp3c_v3_results.npz and exports Fig. 4 (fig3_real_mlp_3channel.{pdf,png}).
+  - Archives derived outputs + runtime metadata to paper/data/mlp_variational_results.npz and exports Fig. 4 (fig3_real_mlp_3channel.{pdf,png}).
 
 Part 2 (Dimension & Sample-Size Variational FP Benchmark, d in {4, 8, 16, 32}):
   - Computes EXACT analytical total EP in float64:
@@ -26,7 +25,7 @@ Part 2 (Dimension & Sample-Size Variational FP Benchmark, d in {4, 8, 16, 32}):
   - Computes high-precision float64 Monte Carlo reference (16 x 8,192 = 131,072 samples) for
     channel split & eta_gen WITH explicit Monte Carlo standard errors (+/- SE).
   - Saves S_centers, exact totals, MC references/SEs, estimator results, and metadata to
-    paper/data/fp_scaling_v3.npz and exports Fig. S3 (figS3_variational_fp_scaling.{pdf,png}).
+    paper/data/ou_scaling_results.npz and exports Fig. S3 (figS3_variational_fp_scaling.{pdf,png}).
 """
 
 import math
@@ -156,7 +155,7 @@ def train_velocity_net(w_tr, F_tr, weights_tr, w_val, F_val, weights_val, D,
     return net
 
 
-def run_exp3c_v3(seed=2027, n_boot=500):
+def run_mlp_variational_benchmark(seed=2027, n_boot=500):
     t0_wall = time.perf_counter()
     device = get_device()
     torch.manual_seed(seed)
@@ -164,7 +163,7 @@ def run_exp3c_v3(seed=2027, n_boot=500):
 
     meta = f"Python {platform.python_version()}, PyTorch {torch.__version__}, NumPy {np.__version__}, device={device}, dtype=float32, seed={seed}"
     print("=" * 118)
-    print(f"[M-R2-7] EXP 3C v3: EXACT-TIMESTAMP TRACE (dt_trace=0.10) + SHARED {n_boot}x DIRICHLET(1) BAYESIAN BOOTSTRAP")
+    print(f"COMPACT 2-LAYER SiLU MLP (d=7): EXACT-TIMESTAMP TRACE (dt_trace=0.10) + SHARED {n_boot}x DIRICHLET(1) BAYESIAN BOOTSTRAP")
     print(f"         {meta}")
     print("=" * 118)
 
@@ -503,7 +502,7 @@ def run_exp3c_v3(seed=2027, n_boot=500):
     cj5_med = float(np.median([abs(r["S_tot_cj005"] - r["S_tot_fp"]) / max(r["S_tot_fp"], 1e-12) for r in snaps]))
     cj25_med = float(np.median([abs(r["S_tot_cj0025"] - r["S_tot_fp"]) / max(r["S_tot_fp"], 1e-12) for r in snaps]))
     print("-" * 118)
-    print(f"EXP 3C v3 SUMMARY (EXACT [0.50, 20.00] MATCH, Wall={time.perf_counter()-t0_wall:.1f}s):")
+    print(f"COMPACT 2-LAYER SiLU MLP SUMMARY (EXACT [0.50, 20.00] MATCH, Wall={time.perf_counter()-t0_wall:.1f}s):")
     print(f"  Accuracy [0, 22]: {trace_acc[0]*100:.2f}% -> {trace_acc[-1]*100:.2f}% | E[f_xor^2]: {trace_fxor[0]:.4f} -> {trace_fxor[-1]:.4f}")
     print(f"  Antithetic midpoint var. check median diff: dt_CJ=0.005 -> {cj5_med*100:.2f}%, dt_CJ=0.0025 -> {cj25_med*100:.2f}%")
     print(f"  Exact [0.50, 20.00] Theorem 3A:")
@@ -516,9 +515,9 @@ def run_exp3c_v3(seed=2027, n_boot=500):
     for i_h, t_h in enumerate(paired_heun["t"]):
         print(f"    t={t_h:4.1f}: fine={paired_heun['fine'][i_h]:.6f}, coarse={paired_heun['coarse'][i_h]:.6f}, diff={paired_heun['diff'][i_h]:+.2e} +/- {paired_heun['se'][i_h]:.2e}")
 
-    # Save comprehensive derived outputs to paper/data/exp3c_v3_results.npz!
+    # Save comprehensive derived outputs to paper/data/mlp_variational_results.npz!
     np.savez(
-        "paper/data/exp3c_v3_results.npz",
+        "paper/data/mlp_variational_results.npz",
         meta=meta, seed=seed, n_boot=n_boot, eta_carnot=eta_carnot, rho_prior_sq=rho_prior_sq,
         trace_t=trace_t, trace_Remp=trace_Remp, trace_Rpop=trace_Rpop, trace_gen=trace_gen,
         trace_acc=trace_acc, trace_fc=trace_fc, trace_flin=trace_flin, trace_fxor=trace_fxor,
@@ -642,10 +641,10 @@ def run_exp3c_v3(seed=2027, n_boot=500):
     fig.savefig("paper/figures/fig3_real_mlp_3channel.pdf")
     fig.savefig("paper/figures/fig3_real_mlp_3channel.png")
     plt.close(fig)
-    print("  Saved updated v3 paper/figures/fig3_real_mlp_3channel.{pdf,png}")
+    print("  Saved paper/figures/fig3_real_mlp_3channel.{pdf,png}")
 
 
-def run_dim_sample_benchmark_v3(seed=2028):
+def run_ou_scaling_benchmark(seed=2028):
     t0 = time.perf_counter()
     device = get_device()
     torch.manual_seed(seed)
@@ -653,7 +652,7 @@ def run_dim_sample_benchmark_v3(seed=2028):
     meta = f"Python {platform.python_version()}, PyTorch {torch.__version__}, NumPy {np.__version__}, device={device}, ref=float64, est=float32, seed={seed}"
 
     print("\n" + "=" * 118)
-    print("[M-R2-8] DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)")
+    print("OU MIXTURE DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)")
     print(f"         {meta}")
     print("=" * 118)
 
@@ -784,7 +783,7 @@ def run_dim_sample_benchmark_v3(seed=2028):
             results.append((d, K_tr, Sig_tot_exact, Sig_tot_mc, se_st, Sig_gen_ref, Sig_memo_ref, eta_ref, se_eta, J_S, Sg_n, Sm_n, eta_est, rel_tot, rel_eta))
 
     arr = np.array(results)
-    np.savez("paper/data/fp_scaling_v3.npz", meta=meta, results=arr, **centers_dict)
+    np.savez("paper/data/ou_scaling_results.npz", meta=meta, results=arr, **centers_dict)
 
     fig, axes = plt.subplots(1, 2, figsize=(6.8, 2.7), dpi=300)
     for K_tr, col, mk in [(1024, "#d62728", "s--"), (4096, "#1f77b4", "o-")]:
@@ -803,7 +802,7 @@ def run_dim_sample_benchmark_v3(seed=2028):
     fig.savefig("paper/figures/figS3_variational_fp_scaling.pdf")
     fig.savefig("paper/figures/figS3_variational_fp_scaling.png")
     plt.close(fig)
-    print(f"  Saved updated v3 paper/figures/figS3_variational_fp_scaling.{{pdf,png}} (Wall={time.perf_counter()-t0:.1f}s)")
+    print(f"  Saved paper/figures/figS3_variational_fp_scaling.{{pdf,png}} (Wall={time.perf_counter()-t0:.1f}s)")
 
 
 def run_paired_heun_check(seed=2104, K_chk=2048, device=None):
@@ -890,18 +889,18 @@ def run_paired_heun_check(seed=2104, K_chk=2048, device=None):
 
 if __name__ == "__main__":
     import sys as _sys
-    if "--only-r3-updates" in _sys.argv:
+    if "--heun-and-scaling" in _sys.argv:
         ph = run_paired_heun_check(seed=2104, K_chk=2048)
         print("=" * 118)
-        print("[R3-MINOR-1] PAIRED BROWNIAN-COUPLING HEUN CHECK (dt=0.005 minus dt=0.01, K=2,048/dataset)")
+        print("PAIRED BROWNIAN-COUPLING HEUN CHECK (dt=0.005 minus dt=0.01, K=2,048/dataset)")
         print("=" * 118)
         for i_h, t_h in enumerate(ph["t"]):
             print(f"  t={t_h:4.1f}: fine={ph['fine'][i_h]:.6f}, coarse={ph['coarse'][i_h]:.6f}, diff={ph['diff'][i_h]:+.2e} +/- {ph['se'][i_h]:.2e}")
-        # Merge paired Heun check cleanly into existing frozen seed-2027 exp3c_v3_results.npz
-        old = dict(np.load("paper/data/exp3c_v3_results.npz", allow_pickle=True))
+        # Merge paired Heun check cleanly into archived seed-2027 mlp_variational_results.npz
+        old = dict(np.load("paper/data/mlp_variational_results.npz", allow_pickle=True))
         old.update(paired_heun_t=ph["t"], paired_heun_fine=ph["fine"], paired_heun_coarse=ph["coarse"], paired_heun_diff=ph["diff"], paired_heun_se=ph["se"])
-        np.savez("paper/data/exp3c_v3_results.npz", **old)
-        run_dim_sample_benchmark_v3(seed=2028)
+        np.savez("paper/data/mlp_variational_results.npz", **old)
+        run_ou_scaling_benchmark(seed=2028)
     else:
-        run_exp3c_v3(seed=2027, n_boot=500)
-        run_dim_sample_benchmark_v3(seed=2028)
+        run_mlp_variational_benchmark(seed=2027, n_boot=500)
+        run_ou_scaling_benchmark(seed=2028)

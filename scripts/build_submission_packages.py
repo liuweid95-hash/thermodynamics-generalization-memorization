@@ -3,16 +3,16 @@
 Build Native REVTeX 4.2 Submission Tarballs (arXiv + APS PRE) and Reproducibility Bundle
 ========================================================================================
 Generates:
-  1. submission/arxiv_submission_v3.tar.gz
+  1. submission/arxiv_submission_v4.tar.gz
        - ms.tex          (merged Main + SM, \\pdfoutput=1, native revtex4-2, disjoint \\theH* anchors)
        - ms.bbl          (pre-compiled APS-style bibliography matching exact citation order 1..35;
                           required because arXiv AutoTeX does NOT run BibTeX!)
        - refs.bib        (arXiv-adjusted BibTeX so Overleaf latexmk verification also works out-of-the-box)
        - figures/*.pdf   (all 7 vector PDF figures)
        - anc/...         (arXiv ancillary reproducibility scripts, logs, and derived .npz archives)
-  2. submission/pre_journal_source_v3.tar.gz
+  2. submission/pre_journal_source_v4.tar.gz
        - main.tex, main.bbl, supplement.tex, supplement.bbl, refs.bib, figures/*.pdf
-  3. paper/v3_reproducibility_code_bundle.zip
+  3. paper/v4_reproducibility_code_bundle.zip
        - Re-synced clean reproducibility archive with updated main.tex, supplement.tex, MD, and scripts
 
 Performs exhaustive static verification on every generated .tex and .bbl file:
@@ -32,7 +32,9 @@ import tempfile
 import zipfile
 from collections import Counter
 
-from export_v3_pdf import parse_bibtex
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from scripts.export_pdf import parse_bibtex
 
 
 def sha256_file(path):
@@ -197,7 +199,7 @@ def build_merged_arxiv_tex(main_tex, sm_tex):
 \\author{{{author}}}
 \\affiliation{{{affil}}}
 
-\\date{{December 1, 2026}}
+\\date{{December 6, 2026}}
 
 \\begin{{abstract}}
 {abstract_body}
@@ -335,26 +337,28 @@ def main():
     ]
     anc_files = [
         "README_REPRODUCE.md",
-        "lab/verify_revision_v3.py",
-        "lab/exp3c_v3_fixed.py",
-        "lab/sprint31_mp_and_anisotropic_sgd.py",
-        "lab/sprint32_exp3a_convergence.py",
-        "lab/verify_3level_ou.py",
-        "lab/exp1_nonlinear_fokker_planck.py",
-        "paper/data/verify_v3.log",
-        "paper/data/exp3c_v3_summary.log",
-        "paper/data/exp3c_r3_updates.log",
-        "paper/data/exp3c_v3_results.npz",
-        "paper/data/fp_scaling_v3.npz",
+        "scripts/__init__.py",
+        "scripts/verify_theorems.py",
+        "scripts/pde_saddle_convergence.py",
+        "scripts/mp_double_descent.py",
+        "scripts/mlp_variational_benchmark.py",
+        "scripts/ou_scaling_benchmark.py",
+        "scripts/ou_1d_verification.py",
+        "scripts/pde_annealing_1d.py",
+        "paper/data/verify_theorems.log",
+        "paper/data/mlp_variational_summary.log",
+        "paper/data/ou_scaling_summary.log",
+        "paper/data/mlp_variational_results.npz",
+        "paper/data/ou_scaling_results.npz",
     ]
 
     # ------------------------------------------------------------------
-    # 1. Build arXiv Submission Package (submission/arxiv_submission_v3.tar.gz)
+    # 1. Build arXiv Submission Package (submission/arxiv_submission_v4.tar.gz)
     # ------------------------------------------------------------------
     print("=" * 84)
     print("BUILDING arXiv SUBMISSION PACKAGE")
     print("=" * 84)
-    arxiv_stage = os.path.join(sub_dir, "arxiv_source_v3")
+    arxiv_stage = os.path.join(sub_dir, "arxiv_source_v4")
     if os.path.exists(arxiv_stage):
         shutil.rmtree(arxiv_stage)
     os.makedirs(os.path.join(arxiv_stage, "figures"), exist_ok=True)
@@ -397,23 +401,23 @@ def main():
 
     verify_tex_and_bbl(ms_tex_path, ms_bbl_path, arxiv_stage)
 
-    arxiv_tar = os.path.join(sub_dir, "arxiv_submission_v3.tar.gz")
+    arxiv_tar = os.path.join(sub_dir, "arxiv_submission_v4.tar.gz")
     create_tar_gz(arxiv_stage, arxiv_tar)
     print(f"  Created: {arxiv_tar} ({os.path.getsize(arxiv_tar)/1024:.1f} KB, SHA-256: {sha256_file(arxiv_tar)[:16]}...)")
 
     # ------------------------------------------------------------------
-    # 2. Build APS PRE Journal Source Package (submission/pre_journal_source_v3.tar.gz)
+    # 2. Build APS PRE Journal Source Package (submission/pre_journal_source_v4.tar.gz)
     # ------------------------------------------------------------------
     print("=" * 84)
     print("BUILDING APS PRE JOURNAL SOURCE PACKAGE")
     print("=" * 84)
-    pre_stage = os.path.join(sub_dir, "pre_journal_source_v3")
+    pre_stage = os.path.join(sub_dir, "pre_journal_source_v4")
     if os.path.exists(pre_stage):
         shutil.rmtree(pre_stage)
     os.makedirs(os.path.join(pre_stage, "figures"), exist_ok=True)
 
-    pre_main_tex = "\\pdfoutput=1\n" + main_tex.replace("\\date{\\today}", "\\date{December 1, 2026}")
-    pre_sm_tex = "\\pdfoutput=1\n" + sm_tex.replace("\\date{\\today}", "\\date{December 1, 2026}")
+    pre_main_tex = "\\pdfoutput=1\n" + main_tex.replace("\\date{\\today}", "\\date{December 6, 2026}")
+    pre_sm_tex = "\\pdfoutput=1\n" + sm_tex.replace("\\date{\\today}", "\\date{December 6, 2026}")
 
     pre_main_path = os.path.join(pre_stage, "main.tex")
     pre_sm_path = os.path.join(pre_stage, "supplement.tex")
@@ -437,36 +441,38 @@ def main():
     verify_tex_and_bbl(pre_main_path, main_bbl_path, pre_stage)
     verify_tex_and_bbl(pre_sm_path, sm_bbl_path, pre_stage)
 
-    pre_tar = os.path.join(sub_dir, "pre_journal_source_v3.tar.gz")
+    pre_tar = os.path.join(sub_dir, "pre_journal_source_v4.tar.gz")
     create_tar_gz(pre_stage, pre_tar)
     print(f"  Created: {pre_tar} ({os.path.getsize(pre_tar)/1024:.1f} KB, SHA-256: {sha256_file(pre_tar)[:16]}...)")
 
     # ------------------------------------------------------------------
-    # 3. Re-sync paper/v3_reproducibility_code_bundle.zip
+    # 3. Re-sync paper/v4_reproducibility_code_bundle.zip
     # ------------------------------------------------------------------
     print("=" * 84)
     print("RE-SYNCING REPRODUCIBILITY CODE BUNDLE")
     print("=" * 84)
     bundle_files = [
         "README_REPRODUCE.md",
-        "lab/verify_revision_v3.py",
-        "lab/exp3c_v3_fixed.py",
-        "lab/sprint31_mp_and_anisotropic_sgd.py",
-        "lab/sprint32_exp3a_convergence.py",
-        "lab/verify_3level_ou.py",
-        "lab/exp1_nonlinear_fokker_planck.py",
-        "lab/audit_prl_manuscript.py",
-        "lab/export_v3_pdf.py",
-        "lab/build_submission_packages.py",
+        "scripts/__init__.py",
+        "scripts/verify_theorems.py",
+        "scripts/pde_saddle_convergence.py",
+        "scripts/mp_double_descent.py",
+        "scripts/mlp_variational_benchmark.py",
+        "scripts/ou_scaling_benchmark.py",
+        "scripts/ou_1d_verification.py",
+        "scripts/pde_annealing_1d.py",
+        "scripts/audit_manuscript.py",
+        "scripts/export_pdf.py",
+        "scripts/build_submission_packages.py",
         "paper/main.tex",
         "paper/supplement.tex",
         "paper/refs.bib",
         "paper/manuscript_complete_en.md",
-        "paper/data/verify_v3.log",
-        "paper/data/exp3c_v3_summary.log",
-        "paper/data/exp3c_r3_updates.log",
-        "paper/data/exp3c_v3_results.npz",
-        "paper/data/fp_scaling_v3.npz",
+        "paper/data/verify_theorems.log",
+        "paper/data/mlp_variational_summary.log",
+        "paper/data/ou_scaling_summary.log",
+        "paper/data/mlp_variational_results.npz",
+        "paper/data/ou_scaling_results.npz",
         "paper/figures/fig1_grokking_carnot.pdf",
         "paper/figures/fig1_grokking_carnot.png",
         "paper/figures/fig2_mp_double_descent.pdf",
@@ -481,9 +487,8 @@ def main():
         "paper/figures/figS2_exp3a_convergence.png",
         "paper/figures/figS3_variational_fp_scaling.pdf",
         "paper/figures/figS3_variational_fp_scaling.png",
-        "docs/07_v3_camera_ready_revision_response.md",
     ]
-    bundle_zip = os.path.join(paper_dir, "v3_reproducibility_code_bundle.zip")
+    bundle_zip = os.path.join(paper_dir, "v4_reproducibility_code_bundle.zip")
     with zipfile.ZipFile(bundle_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for rel in bundle_files:
             full = os.path.join(repo_root, rel)
@@ -497,9 +502,9 @@ def main():
     print("FINAL SUBMISSION ARTIFACT SHA-256 CHECKSUMS")
     print("=" * 84)
     for p in [
-        os.path.join(paper_dir, "Manuscript_v3_Main_EN.pdf"),
-        os.path.join(paper_dir, "Manuscript_v3_SM_EN.pdf"),
-        os.path.join(paper_dir, "Manuscript_v3_Complete_EN.pdf"),
+        os.path.join(paper_dir, "Manuscript_v4_Main_EN.pdf"),
+        os.path.join(paper_dir, "Manuscript_v4_SM_EN.pdf"),
+        os.path.join(paper_dir, "Manuscript_v4_Complete_EN.pdf"),
         arxiv_tar,
         pre_tar,
         bundle_zip,

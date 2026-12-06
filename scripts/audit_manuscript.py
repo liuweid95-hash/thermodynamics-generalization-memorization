@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Automated PRL Manuscript Auditor:
+Automated REVTeX Manuscript Auditor:
   1. Checks APS PRL Abstract character count (strict cap: <= 600 chars)
   2. Computes APS PRL official word-equivalent count (strict cap: <= 3,750 words)
   3. Checks all \cite{} keys against paper/refs.bib

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Single-Source Manuscript Compiler & PDF Exporter (v3 Camera-Ready)
+Single-Source Manuscript Compiler & PDF Exporter (v4)
 ==================================================================
 Reads paper/main.tex, paper/supplement.tex, and paper/refs.bib as the SINGLE
 canonical source of truth and compiles them into:
-  1. paper/Manuscript_v3_Main_EN.pdf     (APS PRE two-column main text + Figs 1-4 + Refs)
-  2. paper/Manuscript_v3_Complete_EN.pdf (Main text + single-column Supplemental Material S1-S5)
-  3. paper/manuscript_complete_en.md     (Synchronized standalone Markdown from identical source)
+  1. paper/Manuscript_v4_Main_EN.pdf     (Clean REVTeX two-column main text + Figs 1-4 + Refs)
+  2. paper/Manuscript_v4_SM_EN.pdf       (Standalone single-column Supplemental Material S1-S5)
+  3. paper/Manuscript_v4_Complete_EN.pdf (Main text + single-column Supplemental Material S1-S5)
+  4. paper/manuscript_complete_en.md     (Synchronized standalone Markdown from identical source)
 
 Zero hand-copied formulas, tables, or citations — guarantees 100% synchronization
 across LaTeX, Markdown, and rendered PDFs.
@@ -64,6 +65,7 @@ body {
 
 .title-block {
   text-align: center;
+  margin-top: 4px;
   margin-bottom: 8px;
 }
 
@@ -204,6 +206,8 @@ body {
   margin-bottom: 1.5pt;
   text-align: left;
   hyphens: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .sm-page-break {
@@ -212,8 +216,8 @@ body {
 }
 
 .sm-container {
-  font-size: 8.95pt;
-  line-height: 1.27;
+  font-size: 8.75pt;
+  line-height: 1.22;
   text-align: justify;
   hyphens: auto;
 }
@@ -253,8 +257,17 @@ body {
 
 .sm-fig img {
   display: block;
-  width: 80%;
-  margin: 0 auto 3pt auto;
+  width: 63%;
+  margin: 0 auto 2pt auto;
+}
+
+.sm-container .refs-list {
+  font-size: 6.1pt;
+  line-height: 1.08;
+}
+
+.sm-container .refs-list li {
+  margin-bottom: 0.5pt;
 }
 
 table.prl-table {
@@ -1164,16 +1177,11 @@ def main():
         refs_html_items.append(f"<li>{format_bib_entry(bib_entries[k], mode='html')}</li>")
 
     main_html_body = f"""
-<div class="journal-banner">
-  <span>Physical Review E &nbsp;&middot;&nbsp; Regular Article (v3)</span>
-  <span>Statistical Physics &amp; Nonequilibrium Thermodynamics</span>
-</div>
-
 <div class="title-block">
   <h1 class="paper-title">{title}</h1>
   <div class="authors">{author}</div>
   <div class="affil">{affil}</div>
-  <div class="date-line">(Dated: December 1, 2026)</div>
+  <div class="date-line">(Dated: December 6, 2026)</div>
 </div>
 
 <div class="abstract-box">{abstract_html}</div>
@@ -1192,11 +1200,6 @@ def main():
     sm_compiled_html = compile_tex_body(sm_body_tex, cite_map, sm_ref_map, is_sm=True, mode="html")
     sm_html_body = f"""
 <div class="sm-page-break"></div>
-<div class="journal-banner">
-  <span>Supplemental Material &nbsp;&middot;&nbsp; Physical Review E (v3)</span>
-  <span>{author} &nbsp;|&nbsp; Proofs, Counterexamples &amp; Benchmarks</span>
-</div>
-
 <div class="title-block">
   <h1 class="paper-title" style="font-size: 12.2pt;">Supplemental Material for &ldquo;{title}&rdquo;</h1>
   <div class="authors">{author}</div>
@@ -1209,16 +1212,11 @@ def main():
 """
 
     sm_standalone_html_body = f"""
-<div class="journal-banner">
-  <span>Supplemental Material &nbsp;&middot;&nbsp; Physical Review E (v3)</span>
-  <span>{author} &nbsp;|&nbsp; Proofs, Counterexamples &amp; Benchmarks</span>
-</div>
-
 <div class="title-block">
   <h1 class="paper-title" style="font-size: 12.2pt;">Supplemental Material for &ldquo;{title}&rdquo;</h1>
   <div class="authors">{author}</div>
   <div class="affil">{affil}</div>
-  <div class="date-line">(Dated: December 1, 2026)</div>
+  <div class="date-line">(Dated: December 6, 2026)</div>
 </div>
 
 <div class="sm-container">
@@ -1233,19 +1231,19 @@ def main():
 </div>
 """
 
-    main_html_path = os.path.join(paper_dir, "_v3_main_render.html")
-    sm_html_path = os.path.join(paper_dir, "_v3_sm_render.html")
-    comp_html_path = os.path.join(paper_dir, "_v3_complete_render.html")
+    main_html_path = os.path.join(paper_dir, "_v4_main_render.html")
+    sm_html_path = os.path.join(paper_dir, "_v4_sm_render.html")
+    comp_html_path = os.path.join(paper_dir, "_v4_complete_render.html")
     with open(main_html_path, "w", encoding="utf-8") as f:
-        f.write(wrap_html(f"{title} (v3)", main_html_body))
+        f.write(wrap_html(f"{title}", main_html_body))
     with open(sm_html_path, "w", encoding="utf-8") as f:
-        f.write(wrap_html(f"Supplemental Material: {title} (v3)", sm_standalone_html_body))
+        f.write(wrap_html(f"Supplemental Material: {title}", sm_standalone_html_body))
     with open(comp_html_path, "w", encoding="utf-8") as f:
-        f.write(wrap_html(f"{title} (v3 Complete)", main_html_body + sm_html_body))
+        f.write(wrap_html(f"{title} (Complete)", main_html_body + sm_html_body))
 
-    render_pdf(main_html_path, os.path.join(paper_dir, "Manuscript_v3_Main_EN.pdf"))
-    render_pdf(sm_html_path, os.path.join(paper_dir, "Manuscript_v3_SM_EN.pdf"))
-    render_pdf(comp_html_path, os.path.join(paper_dir, "Manuscript_v3_Complete_EN.pdf"))
+    render_pdf(main_html_path, os.path.join(paper_dir, "Manuscript_v4_Main_EN.pdf"))
+    render_pdf(sm_html_path, os.path.join(paper_dir, "Manuscript_v4_SM_EN.pdf"))
+    render_pdf(comp_html_path, os.path.join(paper_dir, "Manuscript_v4_Complete_EN.pdf"))
     os.remove(main_html_path)
     os.remove(sm_html_path)
     os.remove(comp_html_path)
@@ -1259,7 +1257,7 @@ def main():
         f"# {title}\n\n"
         f"**{author}**  \n"
         f"*{affil}*  \n"
-        f"*(Dated: December 1, 2026 — Physical Review E Regular Article, Submission-Ready v3)*\n\n"
+        f"*(Dated: December 6, 2026)*\n\n"
         f"## Abstract\n\n{abstract_md}\n\n"
         f"---\n\n{main_compiled_md}\n\n"
         f"## References\n\n" + "\n".join(refs_md_items) + "\n\n"

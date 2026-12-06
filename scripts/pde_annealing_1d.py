@@ -490,7 +490,7 @@ def run_experiment():
     ax.grid(alpha=0.3)
 
     fig.tight_layout()
-    out_path = "figures/exp1_nonlinear_fokker_planck.png"
+    out_path = "paper/figures/figS1_exp1_annealing.png"
     fig.savefig(out_path)
     print(f"Saved figure to {out_path}")
 

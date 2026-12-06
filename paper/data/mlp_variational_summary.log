@@ -1,5 +1,5 @@
 ======================================================================================================================
-[M-R2-7] EXP 3C v3: EXACT-TIMESTAMP TRACE (dt_trace=0.10) + SHARED 500x DIRICHLET(1) BAYESIAN BOOTSTRAP
+COMPACT 2-LAYER SiLU MLP (d=7): EXACT-TIMESTAMP TRACE (dt_trace=0.10) + SHARED 500x DIRICHLET(1) BAYESIAN BOOTSTRAP
          Python 3.12.16, PyTorch 2.15.0, NumPy 2.5.5, device=mps, dtype=float32, seed=2027
 ======================================================================================================================
 t= 0.50 | S_tot= 8.214[8.179,8.250] | clos=-1.01% | cross= 1.26% (-0.0,-0.1,+1.3)% | CJ=(0.07%,0.05%) | eta_L2=0.0032 | eta_FP=0.0018 | diff_CI=[-0.0018,-0.0011] | DdI=+0.02313[+0.02281,+0.02345]
@@ -15,7 +15,7 @@ t=13.00 | S_tot= 0.172[0.168,0.176] | clos=+10.86% | cross= 6.79% (-0.2,-0.9,-6.
 t=16.00 | S_tot= 0.110[0.106,0.113] | clos=+13.33% | cross= 5.45% (-0.8,-1.7,-5.5)% | CJ=(0.16%,1.08%) | eta_L2=0.1635 | eta_FP=0.1823 | diff_CI=[+0.0097,+0.0278] | DdI=-0.00492[-0.00497,-0.00488]
 t=20.00 | S_tot= 0.058[0.056,0.061] | clos=+18.81% | cross=14.95% (+0.5,-3.1,-15.0)% | CJ=(1.51%,1.06%) | eta_L2=0.1448 | eta_FP=0.1790 | diff_CI=[+0.0194,+0.0499] | DdI=-0.00405[-0.00410,-0.00401]
 ----------------------------------------------------------------------------------------------------------------------
-EXP 3C v3 SUMMARY (EXACT [0.50, 20.00] MATCH, Wall=335.3s):
+COMPACT 2-LAYER SiLU MLP SUMMARY (EXACT [0.50, 20.00] MATCH, Wall=335.3s):
   Accuracy [0, 22]: 50.02% -> 61.00% | E[f_xor^2]: 0.0000 -> 0.1005
   Antithetic midpoint var. check median diff: dt_CJ=0.005 -> 0.08%, dt_CJ=0.0025 -> 0.20%
   Exact [0.50, 20.00] Theorem 3A:
@@ -25,10 +25,10 @@ EXP 3C v3 SUMMARY (EXACT [0.50, 20.00] MATCH, Wall=335.3s):
     Delta gen [0.50, 20.00] exact = +0.622556 | trapz(emp) = +0.637376 | trapz(vel) = +0.617372
     Integrated rel err = 0.83%  95% CI [0.57%, 1.07%]
   Heun dt=0.005 vs dt=0.01 check (gen): t=0.5 (0.0995 vs 0.0998), t=10 (0.6302 vs 0.6309), t=20 (0.7205 vs 0.7224)
-  Saved updated v3 paper/figures/fig3_real_mlp_3channel.{pdf,png}
+  Saved paper/figures/fig3_real_mlp_3channel.{pdf,png}
 
 ======================================================================================================================
-[M-R2-8] DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)
+OU MIXTURE DIMENSION & SAMPLE-SIZE BENCHMARK (EXACT ANALYTICAL TOTAL EP + FLOAT64 MC REF WITH SEs)
          Python 3.12.16, PyTorch 2.15.0, NumPy 2.5.5, device=mps, ref=float64, est=float32, seed=2028
 ======================================================================================================================
   d= 4, K_tr=1024 | EXACT tot=1.181148 (MC=1.1817+/-0.0018) | MC eta=0.4310+/-0.0011 | Est: J_S=1.123 (err= 4.92%), eta_L2=0.4247 (err= 1.45%)
@@ -39,4 +39,4 @@ EXP 3C v3 SUMMARY (EXACT [0.50, 20.00] MATCH, Wall=335.3s):
   d=16, K_tr=4096 | EXACT tot=1.055884 (MC=1.0558+/-0.0009) | MC eta=0.5015+/-0.0011 | Est: J_S=0.810 (err=23.24%), eta_L2=0.4548 (err= 9.31%)
   d=32, K_tr=1024 | EXACT tot=1.168028 (MC=1.1684+/-0.0009) | MC eta=0.4563+/-0.0010 | Est: J_S=0.187 (err=84.00%), eta_L2=0.4024 (err=11.80%)
   d=32, K_tr=4096 | EXACT tot=1.168028 (MC=1.1684+/-0.0009) | MC eta=0.4563+/-0.0010 | Est: J_S=0.681 (err=41.71%), eta_L2=0.4330 (err= 5.10%)
-  Saved updated v3 paper/figures/figS3_variational_fp_scaling.{pdf,png} (Wall=37.6s)
+  Saved paper/figures/figS3_variational_fp_scaling.{pdf,png} (Wall=37.6s)

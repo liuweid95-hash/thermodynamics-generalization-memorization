@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sprint 3.1: Analytical & Numerical Verification of:
+Analytical & Numerical Verification of Marchenko-Pastur Regression and Anisotropic Diffusion:
   - Theorem 5 (Brick #3): Exact Marchenko-Pastur Closed-Form Thermodynamic Laws of Double Descent
       * Exact kink in I_memo(gamma) / n = 0.5 * min(gamma, 1) * ln(1 + beta)
       * Exact closed-form formulas for Sigma_memo(gamma) for:
@@ -364,7 +364,7 @@ def main():
     g_sim = np.array([0.15, 0.3, 0.5, 0.7, 0.85, 0.94, 1.0, 1.06, 1.15, 1.35, 1.7, 2.2, 2.8])
 
     print("=" * 96)
-    print("SPRINT 3.1A: EXACT MARCHENKO-PASTUR DOUBLE DESCENT THEOREM (Theorem 5)")
+    print("PART A: MARCHENKO-PASTUR DOUBLE DESCENT ANALYSIS (Theorem 4A)")
     print(f"Params: tau0^2={tau0_sq}, sigma^2={sigma_sq}, D_tilde={D_tilde} (beta={sigma_sq/D_tilde:.0f}), lam={lam}, v0=0")
     print("=" * 96)
 
@@ -389,7 +389,7 @@ def main():
 
     # Also verify Theorem 6A: Finite-temperature comparison of Isotropic SGLD vs Anisotropic Mini-Batch SGD!
     print("\n" + "=" * 96)
-    print("SPRINT 3.1B: THEOREM 6A — ANISOTROPIC MINI-BATCH SGD (D = D0*H_hat) PROTECTS DOUBLE DESCENT!")
+    print("PART B: THEOREM 4B — HESSIAN-ALIGNED DIFFUSION (D = D0*H_hat)")
     print("Compare SAME finite temperature D_tilde = D0_tilde = 0.005 (lam = 0.002):")
     print("=" * 96)
     D_finite = 0.005
@@ -412,7 +412,7 @@ def main():
 
     # Verify Theorem 6B: Data-dependent D_S decomposition + Adversarial Carnot Test!
     print("\n" + "=" * 96)
-    print("SPRINT 3.1C: THEOREM 6B — DATA-DEPENDENT D_S(w, t) AFFINITY DECOMPOSITION & ADVERSARIAL CARNOT TEST")
+    print("PART C: THEOREM 2B — DATA-DEPENDENT DIFFUSION AFFINITY DECOMPOSITION")
     print("=" * 96)
     res6b = verify_data_dependent_D_S()
     print(f"  3D random SPD D_S exact affinity decomposition residual: {res6b['decomp_err']:.3e}")
@@ -482,7 +482,7 @@ def main():
     ax.grid(alpha=0.3)
 
     fig.tight_layout()
-    out_path = "figures/sprint31_mp_and_anisotropic_sgd.png"
+    out_path = "paper/figures/mp_double_descent_check.png"
     fig.savefig(out_path)
     print(f"Saved figure to {out_path}")
 
